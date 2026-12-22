@@ -13,6 +13,9 @@ All notable changes to Move Data to Other Event will be documented in this file.
 - Copy uploaded files when cloning even if no fields resolved for the forms, instead of sharing one file between events
 - Fix the record ID exclusion in the forced transfer of file fields
 - Report failures to the user instead of reloading the page as if the move succeeded
+- Apply the user's form-level edit rights and Data Access Group to every move
+- Reject moves to forms that already hold data or are not designated in the target event; this was only enforced in the browser
+- Only clear the source event after the data was saved to the target event
 
 ### Changed
 - Update to EM framework 16

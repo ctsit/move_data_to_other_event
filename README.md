@@ -53,4 +53,6 @@ The dialog offers two actions:
 
 Each move or clone is recorded in the project's Logging.
 
+A user can only move data in forms they have edit rights to, and, if they are in a Data Access Group, only for records in that group.
+
 In some cases, moving truck icons will be presented on forms or events which have no valid targets. In this case, they will still be clickable, but the dropdown menu will be empty.
