@@ -16,6 +16,9 @@ All notable changes to Move Data to Other Event will be documented in this file.
 - Apply the user's form-level edit rights and Data Access Group to every move
 - Reject moves to forms that already hold data or are not designated in the target event; this was only enforced in the browser
 - Only clear the source event after the data was saved to the target event
+- Refuse moves involving repeating forms or events, locked or e-signed forms, locked records, or events in different arms
+- Require the Delete Records right to migrate (clone does not need it)
+- Keep the loading spinner from getting stuck on the dialog after a failed move
 
 ### Changed
 - Update to EM framework 16

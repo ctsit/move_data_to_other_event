@@ -21,7 +21,7 @@ The module only acts on the Record Home Page. It does nothing on surveys or any 
 
 ## Limitations
 
-This module does not currently support repeating events. If you do use this module with a project that uses repeating events, be aware that although truck icons will appear in repeat events and repeat events will appear as valid targets for data migration, you should not attempt to migrate any data to or from a repeating event, _even if it is the first or only instance of a repeating event_. **Ignoring this warning may result in a loss of data**.
+This module does not support repeating events or repeating instruments. Truck icons may still appear on them, but the module refuses any move to or from a form that repeats in the source or target event.
 
 ## Global Configuration
 
@@ -54,5 +54,7 @@ The dialog offers two actions:
 Each move or clone is recorded in the project's Logging.
 
 A user can only move data in forms they have edit rights to, and, if they are in a Data Access Group, only for records in that group.
+
+Migrating also requires the Delete Records right, because it removes data from the source event. Moves are refused when the record is locked, or when a selected form is locked or e-signed in an event the move would change. Data can only be moved between events in the same arm.
 
 In some cases, moving truck icons will be presented on forms or events which have no valid targets. In this case, they will still be clickable, but the dropdown menu will be empty.

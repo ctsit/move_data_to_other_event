@@ -102,6 +102,11 @@ class ExternalModule extends AbstractExternalModule {
             throw new MoveDataException($this->tt('error_same_event'));
         }
 
+        $delete_source_data = filter_var($payload['deleteSourceData'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($delete_source_data === null) {
+            throw new MoveDataException($this->tt('error_invalid_param', 'deleteSourceData'));
+        }
+
         $form_names = $payload['formNames'] ?? null;
         $instruments = REDCap::getInstrumentNames();
         if (!is_array($form_names) || $form_names === []) {
@@ -114,17 +119,35 @@ class ExternalModule extends AbstractExternalModule {
         }
         $form_names = array_values(array_unique($form_names));
 
-        // Every form must exist in both events, otherwise saveData would write
-        // values into an event where the form is not designated
         $project = new \Project($project_id);
+
+        // A move across arms would create the record in the other arm
+        $source_arm = $project->eventInfo[$source_event_id]['arm_num'] ?? null;
+        $target_arm = $project->eventInfo[$target_event_id]['arm_num'] ?? null;
+        if ($source_arm === null || $source_arm !== $target_arm) {
+            throw new MoveDataException($this->tt('error_different_arms'));
+        }
+
         foreach ([$source_event_id, $target_event_id] as $event_id) {
+            // Every form must exist in both events, otherwise saveData would
+            // write values into an event where the form is not designated
             $designated = $project->eventsForms[$event_id] ?? [];
             if (array_diff($form_names, $designated) !== []) {
                 throw new MoveDataException($this->tt('error_form_not_designated', $event_names[$event_id]));
             }
+            // Repeating data lives under 'repeat_instances' and is not handled
+            // by the move, the empty-target check or the forced file transfer
+            foreach ($form_names as $form_name) {
+                if ($project->isRepeatingFormOrEvent($event_id, $form_name)) {
+                    throw new MoveDataException($this->tt('error_repeating', $form_name));
+                }
+            }
         }
 
         $this->assertUserMayEditForms($form_names);
+        if ($delete_source_data) {
+            $this->assertUserMayDeleteData();
+        }
 
         $record_id = $payload['recordId'] ?? null;
         if (!is_scalar($record_id) || (string) $record_id === '') {
@@ -132,6 +155,11 @@ class ExternalModule extends AbstractExternalModule {
         }
         $record_id = (string) $record_id;
         $this->assertUserMayAccessRecord($record_id);
+
+        // Migrate changes both events; clone only writes the target
+        $this->assertNotLocked($project_id, $record_id,
+            $delete_source_data ? [$source_event_id, $target_event_id] : [$target_event_id],
+            $form_names);
 
         // Moves may only go to forms that hold no data in the target event
         $target_fields = $this->getFieldsForFormsInEvent($project_id, $target_event_id, $form_names);
@@ -143,11 +171,6 @@ class ExternalModule extends AbstractExternalModule {
         ])[$record_id][$target_event_id] ?? [];
         if ($this->hasData($target_data)) {
             throw new MoveDataException($this->tt('error_target_not_empty'));
-        }
-
-        $delete_source_data = filter_var($payload['deleteSourceData'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-        if ($delete_source_data === null) {
-            throw new MoveDataException($this->tt('error_invalid_param', 'deleteSourceData'));
         }
 
         return [
@@ -183,15 +206,76 @@ class ExternalModule extends AbstractExternalModule {
     /**
      * Data written by REDCap::saveData() from a module bypasses the user's
      * rights, so apply the user's form-level data entry rights here.
+     *
+     * getRights() returns core's user-rights row for the project
+     * (UserRights::getPrivileges()), whose 'forms' entry maps each form name
+     * to its data entry level: 0 = no access, 1 = view & edit, 2 = read only,
+     * 3 = edit survey responses. The framework does not document this shape.
+     * If a REDCap upgrade changes it, this check fails closed with
+     * error_rights_unavailable (and a server log entry) rather than allowing
+     * edits; update EDITABLE_FORM_RIGHTS or the lookup below to match.
      */
     private function assertUserMayEditForms(array $form_names) {
         $user = $this->getUser();
         if ($user->isSuperUser()) return;
 
-        $form_rights = $user->getRights()['forms'] ?? [];
+        $rights = $user->getRights();
+        if (!is_array($rights['forms'] ?? null)) {
+            error_log("Move Data to Other Event: user rights have no 'forms' array; cannot check form-level rights");
+            throw new MoveDataException($this->tt('error_rights_unavailable'));
+        }
+
+        $form_rights = $rights['forms'];
         foreach ($form_names as $form_name) {
             if (!in_array((int) ($form_rights[$form_name] ?? 0), self::EDITABLE_FORM_RIGHTS, true)) {
                 throw new MoveDataException($this->tt('error_no_form_rights', $form_name));
+            }
+        }
+    }
+
+    /**
+     * Migrate clears the source form, which in REDCap requires the right to
+     * delete data ('record_delete' in core's user-rights row).
+     */
+    private function assertUserMayDeleteData() {
+        $user = $this->getUser();
+        if ($user->isSuperUser()) return;
+
+        if ((int) ($user->getRights()['record_delete'] ?? 0) !== 1) {
+            throw new MoveDataException($this->tt('error_no_delete_rights'));
+        }
+    }
+
+    /**
+     * REDCap::saveData() and the raw UPDATE in forceMigrateSourceFields() do
+     * not honor locking, so refuse the move when the record is locked or any
+     * selected form is locked or e-signed in an event the move would change.
+     *
+     * Read-only queries on core's locking tables: REDCap has no public API
+     * for these lookups. Tables and columns as of REDCap 14:
+     * redcap_locking_records (project_id, record, arm_id) for whole-record
+     * locks, and redcap_locking_data / redcap_esignatures (project_id,
+     * record, event_id, form_name, instance) for form-level locks and
+     * e-signatures. Recheck them after REDCap upgrades.
+     */
+    private function assertNotLocked($project_id, string $record_id, array $event_ids, array $form_names) {
+        $result = $this->query(
+            'SELECT 1 FROM redcap_locking_records WHERE project_id = ? AND record = ? LIMIT 1',
+            [$project_id, $record_id]
+        );
+        if ($result->fetch_assoc()) {
+            throw new MoveDataException($this->tt('error_locked'));
+        }
+
+        foreach (['redcap_locking_data', 'redcap_esignatures'] as $table) {
+            $query = $this->createQuery();
+            $query->add("SELECT 1 FROM $table WHERE project_id = ? AND record = ? AND", [$project_id, $record_id]);
+            $query->addInClause('event_id', $event_ids);
+            $query->add('AND');
+            $query->addInClause('form_name', $form_names);
+            $query->add('LIMIT 1');
+            if ($query->execute()->fetch_assoc()) {
+                throw new MoveDataException($this->tt('error_locked'));
             }
         }
     }
