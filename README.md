@@ -58,3 +58,7 @@ A user can only move data in forms they have edit rights to, and, if they are in
 Migrating also requires the Delete Records right, because it removes data from the source event. Moves are refused when the record is locked, or when a selected form is locked or e-signed in an event the move would change. Data can only be moved between events in the same arm.
 
 In some cases, moving truck icons will be presented on forms or events which have no valid targets. In this case, they will still be clickable, but the dropdown menu will be empty.
+
+## Developers and Contributors
+
+Before a release, run the manual tests in [TESTING.md](TESTING.md) on a REDCap dev instance. It covers setting up the example project in `examples/`, the test users, and a browser-console snippet for sending hand-built requests to the server.
