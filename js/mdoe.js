@@ -145,10 +145,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         $(dialogEvent).find('#mdoe-select').empty();
         if (validEventIds.length > 0) {
-            $(dialogEvent).prepend(`Moving data from ${eventTitles[sourceEventId]}`);
+            $(dialogEvent).prepend(document.createTextNode(`Moving data from ${eventTitles[sourceEventId]}`));
             dialogDropdown = $(dialogEvent).find('#mdoe-select');
             for ( const eventId of validEventIds ) {
-                $(dialogDropdown).append(`<option value="${eventId}">${eventTitles[eventId]}</option>`);
+                $(dialogDropdown).append($('<option>').val(eventId).text(eventTitles[eventId]));
             }
         } else {
             $(dialogEvent).text(`Sorry, there are no viable target events for ${eventTitles[sourceEventId]}`);
@@ -214,10 +214,10 @@ document.addEventListener('DOMContentLoaded', function() {
         // refresh selectable options
         $(dialogForm).find('#mdoe-select').empty();
         if (validEventIds.length > 0) {
-            $(dialogForm).prepend(`Moving data from ${eventTitles[params.get('event_id')]}`);
+            $(dialogForm).prepend(document.createTextNode(`Moving data from ${eventTitles[params.get('event_id')]}`));
             dialogDropdown = $(dialogForm).find('#mdoe-select');
             for ( const eventId of validEventIds ) {
-                $(dialogDropdown).append(`<option value="${eventId}">${eventTitles[eventId]}</option>`);
+                $(dialogDropdown).append($('<option>').val(eventId).text(eventTitles[eventId]));
             }
         } else {
             $(dialogForm).text('Sorry, there are no viable target events for this form');
