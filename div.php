@@ -1,5 +1,5 @@
 <?php /** @var \MDOE\ExternalModule\ExternalModule $this */ ?>
-<div id="dialog-mdoe" title="">
+<div id="dialog-mdoe" title="" data-jsmo="<?= $this->escape($this->getJavascriptModuleObjectName()) ?>">
     <p><?= $this->escape($this->tt('dialog_prompt')) ?></p>
     <div>
         <select id="mdoe-select">

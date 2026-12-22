@@ -1,7 +1,10 @@
 // Wrap in immediately invoked function expression to retain global scope purity
 (() => {
 
-let module = ExternalModules['MDOE'].ExternalModule;
+// The framework names the JavaScript Module Object; div.php passes the name
+const module = String($('#dialog-mdoe').data('jsmo'))
+    .split('.')
+    .reduce((obj, key) => obj[key], window);
 
 let dialogButton = $( '<i class="fas fa-truck" type="image" style="padding: 5px; cursor: pointer;"/>' );
 let modalIdentifier = "body>.ui-dialog.ui-corner-all.ui-widget.ui-dialog-buttons[role='dialog']";
