@@ -10,12 +10,16 @@ class ExternalModule extends AbstractExternalModule {
 
     function redcap_every_page_top($project_id) {
 
+        // This module has no role on surveys. Exit before touching settings or
+        // getUser(), which throws when there is no real user (issue #22).
+        if ($this->isSurveyPage()) return;
+
+        // The module only acts on the Record Home Page of an existing record
+        if (!defined('PAGE') || PAGE !== 'DataEntry/record_home.php' || empty($_GET['id'])) return;
+
         $project_settings = $this->framework->getProjectSettings();
 
         if (!$project_settings['active']) return;
-
-        // needed to bypass uncatchable exception in framework->getUser()
-        if ( !defined('USERID') ) return;
 
         if ( !$this->framework->getUser()->hasDesignRights() &&
                 ( $this->getSystemSetting('restrict_to_designers_global') ||
@@ -24,7 +28,6 @@ class ExternalModule extends AbstractExternalModule {
             return;
         }
 
-        if (PAGE != 'DataEntry/record_home.php' || !$_REQUEST['id']) return;
         // __DIR__ . '/migratedata.php'; does not work due to VM symlink(?)
         $ajax_page = json_encode($this->framework->getUrl("migratedata.php"));
 
