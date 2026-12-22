@@ -237,32 +237,28 @@ document.addEventListener('DOMContentLoaded', function() {
 function ajaxMoveEvent(sourceEventId, targetEventId, formNames = null, deleteSourceData = false) {
     const searchParams = new URLSearchParams(window.location.search);
 
-    $.get({
-        url: ajaxpage,
-        data: {
-                migrating: 'event',
-                sourceEventId: sourceEventId,
-                targetEventId: targetEventId,
-                formNames: formNames,
-                recordId: searchParams.get('id'),
-                projectId: searchParams.get('pid'),
-                deleteSourceData: deleteSourceData
-              },
-        })
-    .done(function(data) {
-            if (data.errors) {
-                // TODO: parse and report errors
-                return 0;
-            }
-            location.reload();
+    // module.ajax() POSTs with REDCap's CSRF token; the project comes from the
+    // page context on the server, not from this payload
+    module.ajax('move-data', {
+        sourceEventId: sourceEventId,
+        targetEventId: targetEventId,
+        formNames: formNames,
+        recordId: searchParams.get('id'),
+        deleteSourceData: deleteSourceData
+    }).then(function(response) {
+        if (response && response.error) {
+            reportFailure(response.error);
+            return;
+        }
+        location.reload();
+    }).catch(function(err) {
+        reportFailure(String(err));
+    });
+}
 
-            // TODO: consider re-enabling this if targeting an event and the migration was successfull
-            //if (deleteSourceData /* && entireEvent */) {
-            //    doDeleteEventInstance(sourceEventId); // reloads page on completion
-            //} else {
-            //    location.reload();
-            //}
-        });
+function reportFailure(message) {
+    closeLoader($(modalIdentifier));
+    alert('Move Data to Other Event: ' + message);
 }
 
 })()

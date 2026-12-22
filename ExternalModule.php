@@ -19,15 +19,108 @@ class ExternalModule extends AbstractExternalModule {
 
         if (!$this->userMayUseModule()) return;
 
-        // __DIR__ . '/migratedata.php'; does not work due to VM symlink(?)
-        $ajax_page = json_encode($this->framework->getUrl("migratedata.php"));
-
         $this->initializeJavascriptModuleObject();
         $this->tt_addToJavascriptModuleObject('appPathImages', APP_PATH_IMAGES);
 
-        echo ("<script> var ajaxpage = {$ajax_page}; </script>");
         include('div.html');
         $this->includeJs('js/mdoe.js');
+    }
+
+    function redcap_module_ajax($action, $payload, $project_id, $record, $instrument, $event_id, $repeat_instance,
+            $survey_hash, $response_id, $survey_queue_hash, $page, $page_full, $user_id, $group_id) {
+
+        if ($action !== 'move-data') {
+            return ['error' => 'Unknown action'];
+        }
+
+        // project_id comes from the framework's trusted context, never from the payload
+        if (empty($project_id)) {
+            return ['error' => 'No project context'];
+        }
+
+        if (!$this->userMayUseModule()) {
+            return ['error' => 'You do not have permission to move data in this project'];
+        }
+
+        $input = $this->validateMovePayload($payload);
+        if (isset($input['error'])) {
+            return $input;
+        }
+
+        try {
+            return $this->moveEvent(
+                $input['source_event_id'],
+                $input['target_event_id'],
+                $input['record_id'],
+                $project_id,
+                $input['form_names'],
+                $input['delete_source_data']
+            );
+        } catch (\Throwable $e) {
+            return ['error' => $e->getMessage()];
+        }
+    }
+
+    /**
+     * Validate and normalize the move-data payload against the current
+     * project. Returns the normalized values, or ['error' => ...].
+     */
+    private function validateMovePayload($payload): array {
+        if (!is_array($payload)) {
+            return ['error' => 'Invalid request'];
+        }
+
+        $event_names = REDCap::getEventNames(false, true);
+        if (!is_array($event_names)) {
+            return ['error' => 'This project has no events'];
+        }
+
+        $event_ids = [];
+        foreach (['sourceEventId', 'targetEventId'] as $key) {
+            $value = $payload[$key] ?? null;
+            if (!is_scalar($value) || !ctype_digit((string) $value) || !array_key_exists((int) $value, $event_names)) {
+                return ['error' => "Invalid $key"];
+            }
+            $event_ids[$key] = (int) $value;
+        }
+        if ($event_ids['sourceEventId'] === $event_ids['targetEventId']) {
+            return ['error' => 'Source and target events must differ'];
+        }
+
+        $form_names = $payload['formNames'] ?? null;
+        $instruments = REDCap::getInstrumentNames();
+        if (!is_array($form_names) || $form_names === []) {
+            return ['error' => 'Invalid formNames'];
+        }
+        foreach ($form_names as $form_name) {
+            if (!is_string($form_name) || !array_key_exists($form_name, $instruments)) {
+                return ['error' => 'Invalid formNames'];
+            }
+        }
+
+        $record_id = $payload['recordId'] ?? null;
+        if (!is_scalar($record_id) || (string) $record_id === '') {
+            return ['error' => 'Invalid recordId'];
+        }
+        $record_id = (string) $record_id;
+        $record_pk = REDCap::getRecordIdField();
+        $existing = REDCap::getData(['return_format' => 'array', 'records' => [$record_id], 'fields' => [$record_pk]]);
+        if (empty($existing)) {
+            return ['error' => 'Record does not exist'];
+        }
+
+        $delete_source_data = filter_var($payload['deleteSourceData'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($delete_source_data === null) {
+            return ['error' => 'Invalid deleteSourceData'];
+        }
+
+        return [
+            'source_event_id' => $event_ids['sourceEventId'],
+            'target_event_id' => $event_ids['targetEventId'],
+            'form_names' => array_values(array_unique($form_names)),
+            'record_id' => $record_id,
+            'delete_source_data' => $delete_source_data,
+        ];
     }
 
     /**

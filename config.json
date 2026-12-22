@@ -3,6 +3,9 @@
     "description": "Allow privileged users to easily move data, uploaded files, and signatures between events.",
     "namespace": "MDOE\\ExternalModule",
     "framework-version": 15,
+    "auth-ajax-actions": [
+        "move-data"
+    ],
     "authors": [
         {
             "name": "University of Florida CTS-IT",
