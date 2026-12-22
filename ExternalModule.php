@@ -227,7 +227,7 @@ class ExternalModule extends AbstractExternalModule {
 
         // get record for selected event, swap source_event_id for target_event_id
         $old_data = REDCap::getData($get_data);
-        $new_data[$record_id][$target_event_id] = $old_data[$record_id][$source_event_id];
+        $new_data[$record_id][$target_event_id] = $old_data[$record_id][$source_event_id] ?? [];
 
         $edocs_results = $this->getEdocsInData($new_data[$record_id][$target_event_id]);
         $edocs_present = ($edocs_results !== []);
