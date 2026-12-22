@@ -7,7 +7,6 @@ const module = String($('#dialog-mdoe').data('jsmo'))
     .reduce((obj, key) => obj[key], window);
 
 let dialogButton = $( '<i class="fas fa-truck" type="image" style="padding: 5px; cursor: pointer;"/>' );
-let modalIdentifier = "body>.ui-dialog.ui-corner-all.ui-widget.ui-dialog-buttons[role='dialog']";
 
 // Utility function from RedCapUtil.js that is not available
 function openLoader(target) {
@@ -35,7 +34,7 @@ function openLoader(target) {
 
 // Will need to be called if `location.reload()` is omitted
 function closeLoader(target) {
-    target.children(".redcapLoading").first().remove();
+    target.children(".redcapLoading").remove();
 }
 
 $( "#dialog-mdoe" ).dialog({
@@ -105,7 +104,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             } catch(e) {
                 // ignore empty cells
-                // console.log(e);
             }
             });
 
@@ -135,13 +133,15 @@ document.addEventListener('DOMContentLoaded', function() {
           buttons: {
             [module.tt('button_migrate_event')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(sourceEventId, targetEventId, formNames, true);
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, sourceEventId, targetEventId, formNames, true);
             },
             [module.tt('button_clone_event')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(sourceEventId, targetEventId, formNames, false);
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, sourceEventId, targetEventId, formNames, false);
             }
           },
         });
@@ -164,7 +164,10 @@ document.addEventListener('DOMContentLoaded', function() {
         selectedColValues.attr('style', (i,s) => { return (s || '') + 'background-color: #ff9933 !important;' });
 
         dialogEvent
-            .on('dialogclose', function(event) { selectedColValues.css("background-color", ""); })
+            .on('dialogclose', function(event) {
+                selectedColValues.css("background-color", "");
+                $(this).dialog('destroy').remove();
+            })
             .dialog( "open" );
     });
 
@@ -202,14 +205,15 @@ document.addEventListener('DOMContentLoaded', function() {
           buttons: {
             [module.tt('button_migrate_form')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(params.get('event_id'), targetEventId, [params.get('page')], true);
-                // TODO: check that previous worked before deleting
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, params.get('event_id'), targetEventId, [params.get('page')], true);
             },
             [module.tt('button_clone_form')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(params.get('event_id'), targetEventId, [params.get('page')], false);
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, params.get('event_id'), targetEventId, [params.get('page')], false);
             }
           },
         });
@@ -231,13 +235,16 @@ document.addEventListener('DOMContentLoaded', function() {
         thisCell.attr('style', (i,s) => { return (s || '') + 'background-color: #ff9933 !important;' });
 
         dialogForm
-            .on('dialogclose', function(event) { thisCell.css("background-color", ""); })
+            .on('dialogclose', function(event) {
+                thisCell.css("background-color", "");
+                $(this).dialog('destroy').remove();
+            })
             .dialog( "open" );
     });
 
 });
 
-function ajaxMoveEvent(sourceEventId, targetEventId, formNames = null, deleteSourceData = false) {
+function ajaxMoveEvent(dialogWidget, sourceEventId, targetEventId, formNames = null, deleteSourceData = false) {
     const searchParams = new URLSearchParams(window.location.search);
 
     // module.ajax() POSTs with REDCap's CSRF token; the project comes from the
@@ -250,17 +257,17 @@ function ajaxMoveEvent(sourceEventId, targetEventId, formNames = null, deleteSou
         deleteSourceData: deleteSourceData
     }).then(function(response) {
         if (response && response.error) {
-            reportFailure(response.error);
+            reportFailure(dialogWidget, response.error);
             return;
         }
         location.reload();
     }).catch(function(err) {
-        reportFailure(String(err));
+        reportFailure(dialogWidget, String(err));
     });
 }
 
-function reportFailure(message) {
-    closeLoader($(modalIdentifier));
+function reportFailure(dialogWidget, message) {
+    closeLoader(dialogWidget);
     alert(module.tt('failure_prefix') + ' ' + message);
 }
 
