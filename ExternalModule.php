@@ -20,9 +20,10 @@ class ExternalModule extends AbstractExternalModule {
         if (!$this->userMayUseModule()) return;
 
         $this->initializeJavascriptModuleObject();
+        $this->tt_transferToJavascriptModuleObject();
         $this->tt_addToJavascriptModuleObject('appPathImages', APP_PATH_IMAGES);
 
-        include('div.html');
+        include('div.php');
         $this->includeJs('js/mdoe.js');
     }
 
@@ -30,16 +31,16 @@ class ExternalModule extends AbstractExternalModule {
             $survey_hash, $response_id, $survey_queue_hash, $page, $page_full, $user_id, $group_id) {
 
         if ($action !== 'move-data') {
-            return ['error' => 'Unknown action'];
+            return ['error' => $this->tt('error_unknown_action')];
         }
 
         // project_id comes from the framework's trusted context, never from the payload
         if (empty($project_id)) {
-            return ['error' => 'No project context'];
+            return ['error' => $this->tt('error_no_project')];
         }
 
         if (!$this->userMayUseModule()) {
-            return ['error' => 'You do not have permission to move data in this project'];
+            return ['error' => $this->tt('error_no_permission')];
         }
 
         $input = $this->validateMovePayload($payload);
@@ -67,51 +68,51 @@ class ExternalModule extends AbstractExternalModule {
      */
     private function validateMovePayload($payload): array {
         if (!is_array($payload)) {
-            return ['error' => 'Invalid request'];
+            return ['error' => $this->tt('error_invalid_request')];
         }
 
         $event_names = REDCap::getEventNames(false, true);
         if (!is_array($event_names)) {
-            return ['error' => 'This project has no events'];
+            return ['error' => $this->tt('error_no_events')];
         }
 
         $event_ids = [];
         foreach (['sourceEventId', 'targetEventId'] as $key) {
             $value = $payload[$key] ?? null;
             if (!is_scalar($value) || !ctype_digit((string) $value) || !array_key_exists((int) $value, $event_names)) {
-                return ['error' => "Invalid $key"];
+                return ['error' => $this->tt('error_invalid_param', $key)];
             }
             $event_ids[$key] = (int) $value;
         }
         if ($event_ids['sourceEventId'] === $event_ids['targetEventId']) {
-            return ['error' => 'Source and target events must differ'];
+            return ['error' => $this->tt('error_same_event')];
         }
 
         $form_names = $payload['formNames'] ?? null;
         $instruments = REDCap::getInstrumentNames();
         if (!is_array($form_names) || $form_names === []) {
-            return ['error' => 'Invalid formNames'];
+            return ['error' => $this->tt('error_invalid_param', 'formNames')];
         }
         foreach ($form_names as $form_name) {
             if (!is_string($form_name) || !array_key_exists($form_name, $instruments)) {
-                return ['error' => 'Invalid formNames'];
+                return ['error' => $this->tt('error_invalid_param', 'formNames')];
             }
         }
 
         $record_id = $payload['recordId'] ?? null;
         if (!is_scalar($record_id) || (string) $record_id === '') {
-            return ['error' => 'Invalid recordId'];
+            return ['error' => $this->tt('error_invalid_param', 'recordId')];
         }
         $record_id = (string) $record_id;
         $record_pk = REDCap::getRecordIdField();
         $existing = REDCap::getData(['return_format' => 'array', 'records' => [$record_id], 'fields' => [$record_pk]]);
         if (empty($existing)) {
-            return ['error' => 'Record does not exist'];
+            return ['error' => $this->tt('error_no_record')];
         }
 
         $delete_source_data = filter_var($payload['deleteSourceData'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
         if ($delete_source_data === null) {
-            return ['error' => 'Invalid deleteSourceData'];
+            return ['error' => $this->tt('error_invalid_param', 'deleteSourceData')];
         }
 
         return [
@@ -211,7 +212,7 @@ class ExternalModule extends AbstractExternalModule {
         if ($fields === []) {
             // An empty field list would make getData return every field while
             // the file lookup below matches none, so files would not be cloned
-            throw new \RuntimeException("None of the selected forms are designated for the source event");
+            throw new \RuntimeException($this->tt('error_no_designated_forms'));
         }
 
         $get_data = [
@@ -256,7 +257,7 @@ class ExternalModule extends AbstractExternalModule {
                     if (isset($new_data[$record_id][$target_event_id][$edocs_result['field_name']])) {
                         $path = Files::copyEdocToTemp($edocs_result['doc_id']); // clone the existing file to temp dir
                         if (!$path) {
-                            throw new \RuntimeException("Could not copy file for field {$edocs_result['field_name']}; no data was cloned");
+                            throw new \RuntimeException($this->tt('error_copy_file', $edocs_result['field_name']));
                         }
                         $file = [];
                         $file['name'] = basename($edocs_result['doc_name']);
@@ -288,7 +289,7 @@ class ExternalModule extends AbstractExternalModule {
      */
     private function assertDataTableName($table) {
         if (!is_string($table) || !preg_match('/^redcap_data\d*$/', $table)) {
-            throw new \RuntimeException("Unexpected data table name; no data was moved");
+            throw new \RuntimeException($this->tt('error_table_name'));
         }
     }
 
