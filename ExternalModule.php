@@ -6,7 +6,17 @@ use ExternalModules\AbstractExternalModule;
 use REDCap;
 use Files;
 
+/**
+ * A failure whose message is meant for the user. Any other exception thrown
+ * while moving data is logged and reported with a generic message.
+ */
+class MoveDataException extends \RuntimeException {}
+
 class ExternalModule extends AbstractExternalModule {
+
+    // Form-level data entry rights that allow editing (REDCap: 1 = view & edit,
+    // 3 = edit survey responses). 0 = no access, 2 = read only.
+    const EDITABLE_FORM_RIGHTS = [1, 3];
 
     function redcap_every_page_top($project_id) {
 
@@ -43,12 +53,9 @@ class ExternalModule extends AbstractExternalModule {
             return ['error' => $this->tt('error_no_permission')];
         }
 
-        $input = $this->validateMovePayload($payload);
-        if (isset($input['error'])) {
-            return $input;
-        }
-
         try {
+            $input = $this->validateMovePayload($payload, $project_id);
+
             return $this->moveEvent(
                 $input['source_event_id'],
                 $input['target_event_id'],
@@ -57,68 +64,96 @@ class ExternalModule extends AbstractExternalModule {
                 $input['form_names'],
                 $input['delete_source_data']
             );
-        } catch (\Throwable $e) {
+        } catch (MoveDataException $e) {
             return ['error' => $e->getMessage()];
+        } catch (\Throwable $e) {
+            // Don't send internal details (SQL, paths) to the browser
+            error_log("Move Data to Other Event, project $project_id: " . $e);
+            return ['error' => $this->tt('error_unexpected')];
         }
     }
 
     /**
      * Validate and normalize the move-data payload against the current
-     * project. Returns the normalized values, or ['error' => ...].
+     * project and the current user's rights. Throws MoveDataException on
+     * invalid input.
      */
-    private function validateMovePayload($payload): array {
+    private function validateMovePayload($payload, $project_id): array {
         if (!is_array($payload)) {
-            return ['error' => $this->tt('error_invalid_request')];
+            throw new MoveDataException($this->tt('error_invalid_request'));
         }
 
         $event_names = REDCap::getEventNames(false, true);
         if (!is_array($event_names)) {
-            return ['error' => $this->tt('error_no_events')];
+            throw new MoveDataException($this->tt('error_no_events'));
         }
 
         $event_ids = [];
         foreach (['sourceEventId', 'targetEventId'] as $key) {
             $value = $payload[$key] ?? null;
             if (!is_scalar($value) || !ctype_digit((string) $value) || !array_key_exists((int) $value, $event_names)) {
-                return ['error' => $this->tt('error_invalid_param', $key)];
+                throw new MoveDataException($this->tt('error_invalid_param', $key));
             }
             $event_ids[$key] = (int) $value;
         }
-        if ($event_ids['sourceEventId'] === $event_ids['targetEventId']) {
-            return ['error' => $this->tt('error_same_event')];
+        $source_event_id = $event_ids['sourceEventId'];
+        $target_event_id = $event_ids['targetEventId'];
+        if ($source_event_id === $target_event_id) {
+            throw new MoveDataException($this->tt('error_same_event'));
         }
 
         $form_names = $payload['formNames'] ?? null;
         $instruments = REDCap::getInstrumentNames();
         if (!is_array($form_names) || $form_names === []) {
-            return ['error' => $this->tt('error_invalid_param', 'formNames')];
+            throw new MoveDataException($this->tt('error_invalid_param', 'formNames'));
         }
         foreach ($form_names as $form_name) {
             if (!is_string($form_name) || !array_key_exists($form_name, $instruments)) {
-                return ['error' => $this->tt('error_invalid_param', 'formNames')];
+                throw new MoveDataException($this->tt('error_invalid_param', 'formNames'));
+            }
+        }
+        $form_names = array_values(array_unique($form_names));
+
+        // Every form must exist in both events, otherwise saveData would write
+        // values into an event where the form is not designated
+        $project = new \Project($project_id);
+        foreach ([$source_event_id, $target_event_id] as $event_id) {
+            $designated = $project->eventsForms[$event_id] ?? [];
+            if (array_diff($form_names, $designated) !== []) {
+                throw new MoveDataException($this->tt('error_form_not_designated', $event_names[$event_id]));
             }
         }
 
+        $this->assertUserMayEditForms($form_names);
+
         $record_id = $payload['recordId'] ?? null;
         if (!is_scalar($record_id) || (string) $record_id === '') {
-            return ['error' => $this->tt('error_invalid_param', 'recordId')];
+            throw new MoveDataException($this->tt('error_invalid_param', 'recordId'));
         }
         $record_id = (string) $record_id;
-        $record_pk = REDCap::getRecordIdField();
-        $existing = REDCap::getData(['return_format' => 'array', 'records' => [$record_id], 'fields' => [$record_pk]]);
-        if (empty($existing)) {
-            return ['error' => $this->tt('error_no_record')];
+        $this->assertUserMayAccessRecord($record_id);
+
+        // Moves may only go to forms that hold no data in the target event
+        $target_fields = $this->getFieldsForFormsInEvent($project_id, $target_event_id, $form_names);
+        $target_data = REDCap::getData([
+            'return_format' => 'array',
+            'records' => [$record_id],
+            'fields' => $target_fields,
+            'events' => [$target_event_id],
+        ])[$record_id][$target_event_id] ?? [];
+        if ($this->hasData($target_data)) {
+            throw new MoveDataException($this->tt('error_target_not_empty'));
         }
 
         $delete_source_data = filter_var($payload['deleteSourceData'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
         if ($delete_source_data === null) {
-            return ['error' => $this->tt('error_invalid_param', 'deleteSourceData')];
+            throw new MoveDataException($this->tt('error_invalid_param', 'deleteSourceData'));
         }
 
         return [
-            'source_event_id' => $event_ids['sourceEventId'],
-            'target_event_id' => $event_ids['targetEventId'],
-            'form_names' => array_values(array_unique($form_names)),
+            'source_event_id' => $source_event_id,
+            'target_event_id' => $target_event_id,
+            'form_names' => $form_names,
             'record_id' => $record_id,
             'delete_source_data' => $delete_source_data,
         ];
@@ -145,8 +180,66 @@ class ExternalModule extends AbstractExternalModule {
             (bool) $this->getProjectSetting('allow_non_designers');
     }
 
+    /**
+     * Data written by REDCap::saveData() from a module bypasses the user's
+     * rights, so apply the user's form-level data entry rights here.
+     */
+    private function assertUserMayEditForms(array $form_names) {
+        $user = $this->getUser();
+        if ($user->isSuperUser()) return;
+
+        $form_rights = $user->getRights()['forms'] ?? [];
+        foreach ($form_names as $form_name) {
+            if (!in_array((int) ($form_rights[$form_name] ?? 0), self::EDITABLE_FORM_RIGHTS, true)) {
+                throw new MoveDataException($this->tt('error_no_form_rights', $form_name));
+            }
+        }
+    }
+
+    /**
+     * The record must exist and, for a user in a Data Access Group, belong to
+     * that group.
+     */
+    private function assertUserMayAccessRecord(string $record_id) {
+        $user = $this->getUser();
+        $group_id = $user->isSuperUser() ? null : ($user->getRights()['group_id'] ?? null);
+
+        $params = [
+            'return_format' => 'array',
+            'records' => [$record_id],
+            'fields' => [REDCap::getRecordIdField()],
+        ];
+        if (!empty($group_id)) {
+            $params['groups'] = [(int) $group_id];
+        }
+
+        if (empty(REDCap::getData($params))) {
+            throw new MoveDataException($this->tt('error_no_record'));
+        }
+    }
+
+    /**
+     * Whether one event's getData() values hold any data: a non-blank field
+     * value or a checked checkbox. Form status fields count only when not
+     * Incomplete (0), which is what REDCap reports for an empty form.
+     */
+    private function hasData(array $event_data): bool {
+        $record_pk = REDCap::getRecordIdField();
+        foreach ($event_data as $field => $value) {
+            if ($field === $record_pk) continue;
+            if (is_array($value)) {
+                if (in_array('1', array_map('strval', $value), true)) return true;
+                continue;
+            }
+            if ($value === null || $value === '') continue;
+            if (substr($field, -9) === '_complete' && (string) $value === '0') continue;
+            return true;
+        }
+        return false;
+    }
+
     function includeJs($path) {
-        echo '<script src="' . $this->getUrl($path) . '">;</script>';
+        echo '<script src="' . $this->getUrl($path) . '"></script>';
     }
 
     /**
@@ -199,6 +292,17 @@ class ExternalModule extends AbstractExternalModule {
         return $results;
     }
 
+    /**
+     * Throw if a REDCap::saveData() result reports errors.
+     */
+    private function assertSaved($response, string $message_key) {
+        $errors = is_array($response) ? ($response['errors'] ?? []) : ['saveData returned no result'];
+        if (!empty($errors)) {
+            $details = is_array($errors) ? implode('; ', array_map('strval', $errors)) : (string) $errors;
+            throw new MoveDataException($this->tt($message_key) . ' ' . $details);
+        }
+    }
+
     function moveEvent($source_event_id, $target_event_id, $record_id = NULL, $project_id = NULL, $form_names = NULL, $delete_source_data = true) {
         $record_id = $record_id ?: ( ($this->getRecordId()) ?: NULL ); // return in place of NULL causes errors
         $project_id = $project_id ?: ( ($this->getProjectId()) ?: NULL );
@@ -212,7 +316,7 @@ class ExternalModule extends AbstractExternalModule {
         if ($fields === []) {
             // An empty field list would make getData return every field while
             // the file lookup below matches none, so files would not be cloned
-            throw new \RuntimeException($this->tt('error_no_designated_forms'));
+            throw new MoveDataException($this->tt('error_no_designated_forms'));
         }
 
         $get_data = [
@@ -223,64 +327,67 @@ class ExternalModule extends AbstractExternalModule {
             'events' => $source_event_id
         ];
 
-        $new_data = [];
-
         // get record for selected event, swap source_event_id for target_event_id
         $old_data = REDCap::getData($get_data);
-        $new_data[$record_id][$target_event_id] = $old_data[$record_id][$source_event_id] ?? [];
-
-        $edocs_results = $this->getEdocsInData($new_data[$record_id][$target_event_id]);
-        $edocs_present = ($edocs_results !== []);
-
+        $source_data = $old_data[$record_id][$source_event_id] ?? [];
+        if (!$this->hasData($source_data)) {
+            throw new MoveDataException($this->tt('error_no_source_data'));
+        }
+        $new_data = [$record_id => [$target_event_id => $source_data]];
 
         if ($delete_source_data) {
-            $response = REDCap::saveData($project_id, 'array', $new_data, 'normal'); // initial write to target
+            // Write to the target first; only clear the source once that worked
+            $this->assertSaved(REDCap::saveData($project_id, 'array', $new_data, 'normal'), 'error_save_target');
             $log_message = "Migrated form(s) " . $form_names . " from event " . $source_event_id . " to " . $target_event_id;
 
             // soft delete all data for each field
-            array_walk_recursive($old_data[$record_id][$source_event_id], function(&$value, $key) use ($record_pk) {
+            array_walk_recursive($source_data, function(&$value, $key) use ($record_pk) {
                     if ($key !== $record_pk) {
                         $value = NULL;
                     }
                 }
             );
-            $delete_response = REDCap::saveData($project_id, 'array', $old_data, 'overwrite');
+            $blanked = [$record_id => [$source_event_id => $source_data]];
+            $this->assertSaved(REDCap::saveData($project_id, 'array', $blanked, 'overwrite'), 'error_clear_source');
 
             // previous step did not delete documents, force their migration
             $log_message = $this->forceMigrateSourceFields($get_data, $project_id, $record_id, $source_event_id, $target_event_id, $log_message);
         } else {
             // Create copies of edocs for cloning
             // necessary as if a cloned form containing an edoc is deleted, the file which all clones reference is also purged
-            if ($edocs_present) {
-                // Clone files and assign them to their respective fields in the cloned forms
-                foreach($edocs_results as $edocs_result) {
-                    if (isset($new_data[$record_id][$target_event_id][$edocs_result['field_name']])) {
-                        $path = Files::copyEdocToTemp($edocs_result['doc_id']); // clone the existing file to temp dir
-                        if (!$path) {
-                            throw new \RuntimeException($this->tt('error_copy_file', $edocs_result['field_name']));
-                        }
-                        $file = [];
-                        $file['name'] = basename($edocs_result['doc_name']);
-                        $file['tmp_name'] = $path;
-                        $file['size'] = filesize($path);
-
-                        $new_data[$record_id][$target_event_id][$edocs_result['field_name']] =
-                            Files::uploadFile($file, $project_id);
-                    }
+            //
+            // Files::copyEdocToTemp() and Files::uploadFile() are REDCap core
+            // internals (Classes/Files.php), not public API: REDCap offers no
+            // public way to duplicate a stored document. Recheck their
+            // signatures and return values (temp path; new doc_id) after
+            // REDCap upgrades.
+            foreach ($this->getEdocsInData($source_data) as $edocs_result) {
+                $path = Files::copyEdocToTemp($edocs_result['doc_id']); // clone the existing file to temp dir
+                if (!$path) {
+                    throw new MoveDataException($this->tt('error_copy_file', $edocs_result['field_name']));
                 }
+                $file = [
+                    'name' => basename($edocs_result['doc_name']),
+                    'tmp_name' => $path,
+                    'size' => filesize($path),
+                ];
+
+                $new_doc_id = Files::uploadFile($file, $project_id);
+                if (!$new_doc_id) {
+                    throw new MoveDataException($this->tt('error_copy_file', $edocs_result['field_name']));
+                }
+                $new_data[$record_id][$target_event_id][$edocs_result['field_name']] = $new_doc_id;
             }
             $response = REDCap::saveData($project_id, 'array', $new_data, 'normal',
                     'YMD', 'flat', null, true, true, true, false, true, array(), false,
                     false); // do not skip file upload fields, see the REDCap core code Classes/Records.php
+            $this->assertSaved($response, 'error_save_target');
             $log_message = "Cloned form(s) " . $form_names . " from event " . $source_event_id . " to " . $target_event_id;
         }
 
         REDCap::logEvent("Moved data from an event to a different event", $log_message);
 
         return ['success' => true, 'message' => $log_message];
-
-        // if moving an entire event, event data is deleted via call to core JS function, deleteEventInstance which wraps \Controller\DataEntryController
-        // requires POST and GET data from the record_home page
     }
 
     /**
@@ -289,7 +396,7 @@ class ExternalModule extends AbstractExternalModule {
      */
     private function assertDataTableName($table) {
         if (!is_string($table) || !preg_match('/^redcap_data\d*$/', $table)) {
-            throw new \RuntimeException($this->tt('error_table_name'));
+            throw new \RuntimeException("Unexpected data table name: " . var_export($table, true));
         }
     }
 
@@ -316,7 +423,6 @@ class ExternalModule extends AbstractExternalModule {
         $check_old = REDCap::getData($get_data)[$record_id][$source_event_id] ?? [];
 
         $redcap_data_table = REDCap::getDataTable($project_id);
-        // HACK: whitelist potential table names since they cannot be parameterized
         $this->assertDataTableName($redcap_data_table);
 
         // check for fields which did not transfer
@@ -328,26 +434,25 @@ class ExternalModule extends AbstractExternalModule {
             }
         }
 
-         if ($revisit_fields !== [])  {
-             // Raw SQL to transfer docs which do not transfer or delete with saveData
-             // explicitly excluding the record's primary key
+        if ($revisit_fields !== [])  {
+            // Raw SQL to transfer docs which do not transfer or delete with saveData
+            // explicitly excluding the record's primary key
+            $docs_xfer_sql = "UPDATE $redcap_data_table SET event_id = ?
+                WHERE project_id = ?
+                AND event_id = ?
+                AND record = ?
+                AND field_name NOT IN (?)";
 
-             $docs_xfer_sql = "UPDATE $redcap_data_table SET event_id = ?
-                 WHERE project_id = ?
-                 AND event_id = ?
-                 AND record = ?
-                 AND field_name NOT IN (?)";
+            $docs_xfer_parameters = [$target_event_id, $project_id, $source_event_id, $record_id, REDCap::getRecordIdField()];
 
-             $docs_xfer_parameters = [$target_event_id, $project_id, $source_event_id, $record_id, REDCap::getRecordIdField()];
+            $query = $this->createQuery();
+            $query->add($docs_xfer_sql, $docs_xfer_parameters);
+            $query->add('and')->addInClause('field_name', $revisit_fields);
 
-             $query = $this->createQuery();
-             $query->add($docs_xfer_sql, $docs_xfer_parameters);
-             $query->add('and')->addInClause('field_name', $revisit_fields);
+            $query->execute();
 
-             $query->execute();
-
-             $revisit_fields = implode("', '", $revisit_fields);
-             $log_message .= ". Forced transfer of additional field(s): " . $revisit_fields;
+            $revisit_fields = implode("', '", $revisit_fields);
+            $log_message .= ". Forced transfer of additional field(s): " . $revisit_fields;
         }
         return $log_message;
     }
