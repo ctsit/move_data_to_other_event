@@ -4,7 +4,7 @@
     "description": "Allow privileged users to easily move data, uploaded files, and signatures between events.",
     "tt_description": "module_description",
     "namespace": "MDOE\\ExternalModule",
-    "framework-version": 15,
+    "framework-version": 16,
     "auth-ajax-actions": [
         "move-data"
     ],
@@ -38,6 +38,6 @@
         }
     ],
     "compatibility": {
-        "redcap-version-min": "14.0.2"
+        "redcap-version-min": "14.6.4"
     }
 }

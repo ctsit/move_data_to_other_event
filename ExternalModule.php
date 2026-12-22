@@ -200,8 +200,8 @@ class ExternalModule extends AbstractExternalModule {
     }
 
     function moveEvent($source_event_id, $target_event_id, $record_id = NULL, $project_id = NULL, $form_names = NULL, $delete_source_data = true) {
-        $record_id = $record_id ?: ( ($this->framework->getRecordId()) ?: NULL ); // return in place of NULL causes errors
-        $project_id = $project_id ?: ( ($this->framework->getProjectId()) ?: NULL );
+        $record_id = $record_id ?: ( ($this->getRecordId()) ?: NULL ); // return in place of NULL causes errors
+        $project_id = $project_id ?: ( ($this->getProjectId()) ?: NULL );
         $record_pk = REDCap::getRecordIdField();
 
         $fields = $this->getFieldsForFormsInEvent($project_id, $source_event_id, $form_names);
@@ -340,7 +340,7 @@ class ExternalModule extends AbstractExternalModule {
 
              $docs_xfer_parameters = [$target_event_id, $project_id, $source_event_id, $record_id, REDCap::getRecordIdField()];
 
-             $query = $this->framework->createQuery();
+             $query = $this->createQuery();
              $query->add($docs_xfer_sql, $docs_xfer_parameters);
              $query->add('and')->addInClause('field_name', $revisit_fields);
 
