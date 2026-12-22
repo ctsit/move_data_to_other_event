@@ -148,50 +148,69 @@ class ExternalModule extends AbstractExternalModule {
         echo '<script src="' . $this->getUrl($path) . '">;</script>';
     }
 
-    // Equivalent to fetch_all($mysqli_result, MYSQLI_ASSOC)
-    // REDCap EM framework 15's query result objects do not support fetch_all
-    private function unspoolMysqliResult($mysqli_result) {
-        $data = [];
-        for ($i = 0; $i < $mysqli_result->num_rows; ++$i) {
-            $data[$i] = $mysqli_result->fetch_assoc();
+    /**
+     * Names of the fields on $form_names that are designated for $event_id,
+     * including each form's {form}_complete field.
+     */
+    private function getFieldsForFormsInEvent($project_id, $event_id, array $form_names): array {
+        // REDCap has no public API for event-form designations; Project is
+        // the core class REDCap itself uses for them
+        $project = new \Project($project_id);
+        $designated = $project->eventsForms[$event_id] ?? [];
+
+        $fields = [];
+        foreach (array_intersect($form_names, $designated) as $form_name) {
+            $fields = array_merge($fields, REDCap::getFieldNames($form_name) ?: [], ["{$form_name}_complete"]);
         }
 
-        return $data;
+        return array_values(array_unique($fields));
+    }
+
+    /**
+     * File-upload and signature fields in one event's data that hold a
+     * document, with the document's original name.
+     *
+     * @return array list of ['field_name', 'doc_id', 'doc_name']
+     */
+    private function getEdocsInData(array $event_data): array {
+        $edocs = [];
+        foreach ($event_data as $field => $value) {
+            if (is_array($value) || !ctype_digit((string) $value)) continue;
+            if (REDCap::getFieldType($field) !== 'file') continue;
+            $edocs[(int) $value] = $field;
+        }
+        if ($edocs === []) return [];
+
+        // Read-only lookup of each document's original file name
+        $query = $this->createQuery();
+        $query->add('SELECT doc_id, doc_name FROM redcap_edocs_metadata WHERE');
+        $query->addInClause('doc_id', array_keys($edocs));
+        $result = $query->execute();
+
+        $results = [];
+        while ($row = $result->fetch_assoc()) {
+            $results[] = [
+                'field_name' => $edocs[(int) $row['doc_id']],
+                'doc_id' => (int) $row['doc_id'],
+                'doc_name' => $row['doc_name'],
+            ];
+        }
+        return $results;
     }
 
     function moveEvent($source_event_id, $target_event_id, $record_id = NULL, $project_id = NULL, $form_names = NULL, $delete_source_data = true) {
         $record_id = $record_id ?: ( ($this->framework->getRecordId()) ?: NULL ); // return in place of NULL causes errors
         $project_id = $project_id ?: ( ($this->framework->getProjectId()) ?: NULL );
         $record_pk = REDCap::getRecordIdField();
-        $redcap_data_table = REDCap::getDataTable($project_id);
-        // HACK: whitelist potential table names since they cannot be parameterized
-        $this->assertDataTableName($redcap_data_table);
 
-        $sql = "SELECT a.field_name FROM redcap_metadata as a
-            INNER JOIN (SELECT form_name FROM redcap_events_forms WHERE event_id = ?)
-            as b ON a.form_name = b.form_name
-            WHERE a.project_id = ?";
-
-        $sql_parameters = [$source_event_id, $project_id];
-
-        $query = $this->framework->createQuery();
-        $query->add($sql, $sql_parameters);
-        $query->add('and')->addInClause('a.form_name', $form_names);
-        $query->add("ORDER BY field_order ASC");
-
-        $result = $query->execute();
+        $fields = $this->getFieldsForFormsInEvent($project_id, $source_event_id, $form_names);
 
         // Needed for logging
         $form_names = implode("', '", $form_names);
 
-        $fields = [];
-        while ($row = $result->fetch_assoc()) {
-            $fields[] = $row["field_name"];
-        }
-
         if ($fields === []) {
             // An empty field list would make getData return every field while
-            // the edocs query below matches none, so files would not be cloned
+            // the file lookup below matches none, so files would not be cloned
             throw new \RuntimeException("None of the selected forms are designated for the source event");
         }
 
@@ -203,39 +222,14 @@ class ExternalModule extends AbstractExternalModule {
             'events' => $source_event_id
         ];
 
-        // NOTE: prepared statements can not parameterize table names
-        $edocs_sql = "SELECT d.field_name, em.doc_id, em.stored_name, em.doc_name
-            FROM $redcap_data_table d
-        INNER JOIN redcap_metadata m
-            ON
-            m.project_id = d.project_id
-            AND m.field_name = d.field_name
-            AND m.element_type = 'file'
-        INNER JOIN redcap_edocs_metadata em
-            ON em.doc_id = d.value
-        WHERE
-            d.project_id = ?
-            AND d.record = ?
-            AND d.event_id = ?";
-
-        // TODO: consider: em.element_validation_type == 'signature'
-        $parameters = [$project_id, $record_id, $source_event_id];
-
-        $query = $this->framework->createQuery();
-        $query->add($edocs_sql, $parameters);
-        $query->add('and')->addInClause('d.field_name', $fields);
-        $edocs_fields = $query->execute();
-
-        $edocs_present = ($edocs_fields->num_rows > 0);
-        if ($edocs_present) {
-            $edocs_results = $this->unspoolMysqliResult($edocs_fields);
-        }
-
         $new_data = [];
 
         // get record for selected event, swap source_event_id for target_event_id
         $old_data = REDCap::getData($get_data);
         $new_data[$record_id][$target_event_id] = $old_data[$record_id][$source_event_id];
+
+        $edocs_results = $this->getEdocsInData($new_data[$record_id][$target_event_id]);
+        $edocs_present = ($edocs_results !== []);
 
 
         if ($delete_source_data) {
@@ -261,6 +255,9 @@ class ExternalModule extends AbstractExternalModule {
                 foreach($edocs_results as $edocs_result) {
                     if (isset($new_data[$record_id][$target_event_id][$edocs_result['field_name']])) {
                         $path = Files::copyEdocToTemp($edocs_result['doc_id']); // clone the existing file to temp dir
+                        if (!$path) {
+                            throw new \RuntimeException("Could not copy file for field {$edocs_result['field_name']}; no data was cloned");
+                        }
                         $file = [];
                         $file['name'] = basename($edocs_result['doc_name']);
                         $file['tmp_name'] = $path;
@@ -295,6 +292,25 @@ class ExternalModule extends AbstractExternalModule {
         }
     }
 
+    /**
+     * Move file-upload and signature values that saveData() leaves behind.
+     *
+     * Why raw SQL: REDCap::saveData() skips file-upload fields by default and
+     * will not clear them when the source is overwritten with blanks, so after
+     * the two saveData() calls in moveEvent() the source event still holds the
+     * document ids and the target event has none. REDCap offers no public API
+     * to re-point an existing edoc to another event, so this re-assigns the
+     * remaining rows' event_id in the project's data table directly
+     * (REDCap::getDataTable(), redcap_data or redcap_dataN since REDCap 14).
+     *
+     * What it bypasses: core logging/Data History for these fields (the move
+     * is recorded by this module's REDCap::logEvent() call instead), and any
+     * core bookkeeping tied to saving a value. Document storage itself
+     * (redcap_edocs_metadata) is keyed by doc_id and is unaffected.
+     *
+     * Upgrade risk: if REDCap changes how file values are stored in the data
+     * table, or starts moving/clearing them in saveData(), revisit this.
+     */
     function forceMigrateSourceFields($get_data, $project_id, $record_id, $source_event_id, $target_event_id, $log_message) {
         $check_old = REDCap::getData($get_data)[$record_id][$source_event_id] ?? [];
 
