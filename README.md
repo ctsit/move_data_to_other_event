@@ -5,7 +5,7 @@
 A REDCap module that allows privileged users to easily move data, uploaded files, and signatures between events. The end user can move one subject's data at a time, moving either an entire event or a single form.
 
 ## Prerequisites
- - REDCap >= 9.3.0
+ - REDCap >= 14.6.4
 
 ## Easy installation
 - Install the _Move Data to Other Event_ module from the Consortium [REDCap Repo](https://redcap.vanderbilt.edu/consortium/modules/index.php) from the Control Center.
@@ -16,6 +16,8 @@ A REDCap module that allows privileged users to easily move data, uploaded files
 ## Introduction
 
 When enabled, this module adds a set of controls to the Record Home Page to allow entire forms or entire events of data to be moved to another event. The controls appear on the Record Home Page as truck icons next to a form and beneath each event name. Clicking on a truck will present a menu of valid target events for the form or event selected.
+
+The module only acts on the Record Home Page. It does nothing on surveys or any other page.
 
 ## Limitations
 
@@ -43,5 +45,12 @@ Upon clicking an icon, a menu will appear showing the valid target events. The f
 Clicking a moving truck in the event title row will allow migration of data to other events, provided all forms in the source event are present in the target event **and** those target forms are unfilled.
 
 ![sample_form_migration](img/sample_form_migration.png)
+
+The dialog offers two actions:
+
+- **Migrate** moves the data to the target event and removes it from the source event.
+- **Clone** copies the data to the target event and leaves the source event unchanged. Uploaded files and signatures are copied too, so each event has its own file and deleting one copy does not affect the other.
+
+Each move or clone is recorded in the project's Logging.
 
 In some cases, moving truck icons will be presented on forms or events which have no valid targets. In this case, they will still be clickable, but the dropdown menu will be empty.
