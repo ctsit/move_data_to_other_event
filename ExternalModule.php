@@ -165,7 +165,7 @@ class ExternalModule extends AbstractExternalModule {
         $record_pk = REDCap::getRecordIdField();
         $redcap_data_table = REDCap::getDataTable($project_id);
         // HACK: whitelist potential table names since they cannot be parameterized
-        if (!preg_match("/^redcap_data\d*$/", $redcap_data_table)) { return; }
+        $this->assertDataTableName($redcap_data_table);
 
         $sql = "SELECT a.field_name FROM redcap_metadata as a
             INNER JOIN (SELECT form_name FROM redcap_events_forms WHERE event_id = ?)
@@ -187,6 +187,12 @@ class ExternalModule extends AbstractExternalModule {
         $fields = [];
         while ($row = $result->fetch_assoc()) {
             $fields[] = $row["field_name"];
+        }
+
+        if ($fields === []) {
+            // An empty field list would make getData return every field while
+            // the edocs query below matches none, so files would not be cloned
+            throw new \RuntimeException("None of the selected forms are designated for the source event");
         }
 
         $get_data = [
@@ -273,19 +279,28 @@ class ExternalModule extends AbstractExternalModule {
 
         REDCap::logEvent("Moved data from an event to a different event", $log_message);
 
-        // TODO: parse response, use as flag for deletion
-        return json_encode($delete_response);
+        return ['success' => true, 'message' => $log_message];
 
         // if moving an entire event, event data is deleted via call to core JS function, deleteEventInstance which wraps \Controller\DataEntryController
         // requires POST and GET data from the record_home page
     }
 
+    /**
+     * Table names cannot be bound as query parameters, so only allow the
+     * names REDCap uses for its data tables before interpolating one.
+     */
+    private function assertDataTableName($table) {
+        if (!is_string($table) || !preg_match('/^redcap_data\d*$/', $table)) {
+            throw new \RuntimeException("Unexpected data table name; no data was moved");
+        }
+    }
+
     function forceMigrateSourceFields($get_data, $project_id, $record_id, $source_event_id, $target_event_id, $log_message) {
-        $check_old = REDCap::getData($get_data)[$record_id][$source_event_id];
+        $check_old = REDCap::getData($get_data)[$record_id][$source_event_id] ?? [];
 
         $redcap_data_table = REDCap::getDataTable($project_id);
         // HACK: whitelist potential table names since they cannot be parameterized
-        if (!preg_match("/^redcap_data\d*$/", $redcap_data_table)) return;
+        $this->assertDataTableName($redcap_data_table);
 
         // check for fields which did not transfer
         $revisit_fields = [];
@@ -306,8 +321,7 @@ class ExternalModule extends AbstractExternalModule {
                  AND record = ?
                  AND field_name NOT IN (?)";
 
-             $record_id_field = "'" . REDCap::getRecordIdField() . "'";
-             $docs_xfer_parameters = [$target_event_id, $project_id, $source_event_id, $record_id, $record_id_field];
+             $docs_xfer_parameters = [$target_event_id, $project_id, $source_event_id, $record_id, REDCap::getRecordIdField()];
 
              $query = $this->framework->createQuery();
              $query->add($docs_xfer_sql, $docs_xfer_parameters);
