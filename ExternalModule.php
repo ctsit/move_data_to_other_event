@@ -17,16 +17,7 @@ class ExternalModule extends AbstractExternalModule {
         // The module only acts on the Record Home Page of an existing record
         if (!defined('PAGE') || PAGE !== 'DataEntry/record_home.php' || empty($_GET['id'])) return;
 
-        $project_settings = $this->framework->getProjectSettings();
-
-        if (!$project_settings['active']) return;
-
-        if ( !$this->framework->getUser()->hasDesignRights() &&
-                ( $this->getSystemSetting('restrict_to_designers_global') ||
-                  !$project_settings['allow_non_designers']) )
-        {
-            return;
-        }
+        if (!$this->userMayUseModule()) return;
 
         // __DIR__ . '/migratedata.php'; does not work due to VM symlink(?)
         $ajax_page = json_encode($this->framework->getUrl("migratedata.php"));
@@ -37,6 +28,27 @@ class ExternalModule extends AbstractExternalModule {
         echo ("<script> var ajaxpage = {$ajax_page}; </script>");
         include('div.html');
         $this->includeJs('js/mdoe.js');
+    }
+
+    /**
+     * Whether the current user may see and use this module in the current
+     * project. Used both to decide whether to render the UI and to authorize
+     * the data move itself.
+     */
+    private function userMayUseModule(): bool {
+        if (!$this->getProjectSetting('active')) return false;
+
+        try {
+            $is_designer = $this->getUser()->hasDesignRights();
+        } catch (\Throwable $e) {
+            // No real user in this context (e.g. NOAUTH); deny
+            return false;
+        }
+
+        if ($is_designer) return true;
+
+        return !$this->getSystemSetting('restrict_to_designers_global') &&
+            (bool) $this->getProjectSetting('allow_non_designers');
     }
 
     function includeJs($path) {
