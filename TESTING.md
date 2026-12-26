@@ -2,6 +2,39 @@
 
 Manual test plan for Move Data to Other Event. Run it before each release. Each test gives the setup, the action and the expected result.
 
+## Automated tests
+
+`automated_tests/` automates these tests as Cypress features for [redcap_cypress_docker](https://github.com/vanderbilt-redcap/redcap_cypress_docker), with this module checked out in `redcap_source/modules/`. The file names follow the sections below, and scenarios are numbered and tagged (`@TM12`) after the tests. With the containers running, from `redcap_cypress/`:
+
+```sh
+npx cypress run --config retries=0 \
+  --spec '../redcap_source/modules/move_data_to_other_event_v*/automated_tests/*.feature'
+```
+
+This **wipes the local test database**. A failed scenario skips the rest of its feature file.
+
+The tests expect the container to be named `redcap_docker-app-1`. They use SQL to check stored values and to set up some situations, so recheck them after a REDCap upgrade.
+
+Differences from the manual steps:
+
+- **10, 32:** settings are changed directly in the database.
+- **25:** REDCap strips tags from event names, so the test also rewrites the served page to check the module's escaping.
+- **50:** the lock that comes with the e-signature is removed, so that the e-signature check itself is reached.
+- **56:** only the version number is checked. **Refusing to enable on a REDCap below `redcap-version-min` is still manual.**
+- **57-62:** covered by the tests they point to.
+
+### Known failures (REDCap 17.5.10)
+
+These tests fail because of bugs in the module, not in the tests:
+
+| Failing scenario | Bug |
+|---|---|
+| E: test 26 (27-30 are then skipped); F: test 33 | Every user except a super user is refused. `getRights()` has no `forms` entry; form rights are in `data_entry`, where 129 means read only. |
+| C2 | A migrate leaves values of `0` (No, False, and so on) in the source event. |
+| C3 | A migrate stores values twice in the target event. |
+
+C2 and C3 share a cause: `saveData()` ignores the `NULL` values used to clear the source, so the raw SQL moves every remaining non-zero value instead of only files. A fix that blanks the source should also handle the survey invitation email field (`email` in the test project), which REDCap appears to keep the same across events: blanking it in the source blanked it in the target too.
+
 ## Setup
 
 - A REDCap dev instance at or above the module's `redcap-version-min` (see `config.json`). If you can, also run section A on REDCap 16.1.3 or later, where issue #22 appeared.

@@ -1,0 +1,1815 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:redcap="https://projectredcap.org" xsi:schemaLocation="http://www.cdisc.org/ns/odm/v1.3 schema/odm/ODM1-3-1.xsd" ODMVersion="1.3.1" FileOID="000-00-0000" FileType="Snapshot" Description="MDOE Example" AsOfDateTime="2020-09-24T14:52:43" CreationDateTime="2020-09-24T14:52:43" SourceSystem="REDCap" SourceSystemVersion="10.3.3">
+<Study OID="Project.MDOEExample">
+<GlobalVariables>
+	<StudyName>MDOE Example</StudyName>
+	<StudyDescription>This file contains the metadata, events, and data for REDCap project "MDOE Example".</StudyDescription>
+	<ProtocolName>MDOE Example</ProtocolName>
+	<redcap:RecordAutonumberingEnabled>1</redcap:RecordAutonumberingEnabled>
+	<redcap:CustomRecordLabel></redcap:CustomRecordLabel>
+	<redcap:SecondaryUniqueField></redcap:SecondaryUniqueField>
+	<redcap:SchedulingEnabled>0</redcap:SchedulingEnabled>
+	<redcap:SurveysEnabled>1</redcap:SurveysEnabled>
+	<redcap:SurveyInvitationEmailField>email</redcap:SurveyInvitationEmailField>
+	<redcap:Purpose>0</redcap:Purpose>
+	<redcap:PurposeOther></redcap:PurposeOther>
+	<redcap:ProjectNotes></redcap:ProjectNotes>
+	<redcap:MissingDataCodes></redcap:MissingDataCodes>
+	<redcap:SurveysGroup>
+		<redcap:Surveys form_name="prescreening_survey" title="Pre-Screening Survey" instructions="&lt;p&gt;&lt;strong&gt;Please complete the survey below.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Thank you!&lt;/p&gt;" acknowledgement="&lt;p&gt;&lt;strong&gt;Thank you for taking the survey.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Have a nice day!&lt;/p&gt;" question_by_section="0" display_page_number="1" question_auto_numbering="1" survey_enabled="1" save_and_return="0" save_and_return_code_bypass="0" logo="" hide_title="0" view_results="0" min_responses_view_results="10" check_diversity_view_results="0" end_survey_redirect_url="" survey_expiration="" promis_skip_question="0" survey_auth_enabled_single="0" edit_completed_response="0" hide_back_button="0" show_required_field_text="1" confirmation_email_subject="" confirmation_email_content="" confirmation_email_from="" confirmation_email_from_display="" confirmation_email_attach_pdf="0" confirmation_email_attachment="" text_to_speech="0" text_to_speech_language="en" end_survey_redirect_next_survey="0" theme="" text_size="" font_family="16" theme_text_buttons="" theme_bg_page="" theme_text_title="" theme_bg_title="" theme_text_sectionheader="" theme_bg_sectionheader="" theme_text_question="" theme_bg_question="" enhanced_choices="0" repeat_survey_enabled="0" repeat_survey_btn_text="" repeat_survey_btn_location="BEFORE_SUBMIT" response_limit="" response_limit_include_partials="1" response_limit_custom_text="" survey_time_limit_days="" survey_time_limit_hours="" survey_time_limit_minutes="" email_participant_field="" end_of_survey_pdf_download="0" pdf_auto_archive="0" pdf_econsent_version="" pdf_econsent_type="" pdf_econsent_firstname_field="" pdf_econsent_firstname_event_id="" pdf_econsent_lastname_field="" pdf_econsent_lastname_event_id="" pdf_econsent_dob_field="" pdf_econsent_dob_event_id="" pdf_econsent_allow_edit="0" pdf_econsent_signature_field1="" pdf_econsent_signature_field2="" pdf_econsent_signature_field3="" pdf_econsent_signature_field4="" pdf_econsent_signature_field5=""/>
+		<redcap:Surveys form_name="participant_info_survey" title="Follow-Up Survey" instructions="&lt;p&gt;&lt;strong&gt;Please complete the survey below.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Thank you!&lt;/p&gt;" acknowledgement="&lt;p&gt;&lt;strong&gt;Thank you for taking the survey.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Have a nice day!&lt;/p&gt;" question_by_section="0" display_page_number="1" question_auto_numbering="1" survey_enabled="1" save_and_return="1" save_and_return_code_bypass="0" logo="" hide_title="0" view_results="0" min_responses_view_results="10" check_diversity_view_results="0" end_survey_redirect_url="" survey_expiration="" promis_skip_question="0" survey_auth_enabled_single="0" edit_completed_response="0" hide_back_button="0" show_required_field_text="1" confirmation_email_subject="" confirmation_email_content="" confirmation_email_from="" confirmation_email_from_display="" confirmation_email_attach_pdf="0" confirmation_email_attachment="" text_to_speech="0" text_to_speech_language="en" end_survey_redirect_next_survey="0" theme="" text_size="" font_family="16" theme_text_buttons="" theme_bg_page="" theme_text_title="" theme_bg_title="" theme_text_sectionheader="" theme_bg_sectionheader="" theme_text_question="" theme_bg_question="" enhanced_choices="0" repeat_survey_enabled="0" repeat_survey_btn_text="" repeat_survey_btn_location="BEFORE_SUBMIT" response_limit="" response_limit_include_partials="1" response_limit_custom_text="" survey_time_limit_days="" survey_time_limit_hours="" survey_time_limit_minutes="" email_participant_field="" end_of_survey_pdf_download="0" pdf_auto_archive="0" pdf_econsent_version="" pdf_econsent_type="" pdf_econsent_firstname_field="" pdf_econsent_firstname_event_id="" pdf_econsent_lastname_field="" pdf_econsent_lastname_event_id="" pdf_econsent_dob_field="" pdf_econsent_dob_event_id="" pdf_econsent_allow_edit="0" pdf_econsent_signature_field1="" pdf_econsent_signature_field2="" pdf_econsent_signature_field3="" pdf_econsent_signature_field4="" pdf_econsent_signature_field5=""/>
+		<redcap:Surveys form_name="participant_morale_questionnaire" title="Patient Morale Questionnaire" instructions="&lt;p&gt;&lt;strong&gt;Please complete the survey below.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Thank you!&lt;/p&gt;" acknowledgement="&lt;p&gt;&lt;strong&gt;Thank you for taking the survey.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Have a nice day!&lt;/p&gt;" question_by_section="0" display_page_number="1" question_auto_numbering="1" survey_enabled="1" save_and_return="1" save_and_return_code_bypass="0" logo="" hide_title="0" view_results="0" min_responses_view_results="10" check_diversity_view_results="0" end_survey_redirect_url="" survey_expiration="" promis_skip_question="0" survey_auth_enabled_single="0" edit_completed_response="0" hide_back_button="0" show_required_field_text="1" confirmation_email_subject="" confirmation_email_content="" confirmation_email_from="" confirmation_email_from_display="" confirmation_email_attach_pdf="0" confirmation_email_attachment="" text_to_speech="0" text_to_speech_language="en" end_survey_redirect_next_survey="0" theme="" text_size="" font_family="16" theme_text_buttons="" theme_bg_page="" theme_text_title="" theme_bg_title="" theme_text_sectionheader="" theme_bg_sectionheader="" theme_text_question="" theme_bg_question="" enhanced_choices="0" repeat_survey_enabled="0" repeat_survey_btn_text="" repeat_survey_btn_location="BEFORE_SUBMIT" response_limit="" response_limit_include_partials="1" response_limit_custom_text="" survey_time_limit_days="" survey_time_limit_hours="" survey_time_limit_minutes="" email_participant_field="" end_of_survey_pdf_download="0" pdf_auto_archive="0" pdf_econsent_version="" pdf_econsent_type="" pdf_econsent_firstname_field="" pdf_econsent_firstname_event_id="" pdf_econsent_lastname_field="" pdf_econsent_lastname_event_id="" pdf_econsent_dob_field="" pdf_econsent_dob_event_id="" pdf_econsent_allow_edit="0" pdf_econsent_signature_field1="" pdf_econsent_signature_field2="" pdf_econsent_signature_field3="" pdf_econsent_signature_field4="" pdf_econsent_signature_field5=""/>
+	</redcap:SurveysGroup>
+	<redcap:RepeatingInstrumentsAndEvents>
+		<redcap:RepeatingEvent redcap:UniqueEventName="repeat_event_arm_1"/>
+		<redcap:RepeatingInstruments>
+			<redcap:RepeatingInstrument redcap:UniqueEventName="repeat_form_arm_1" redcap:RepeatInstrument="participant_morale_questionnaire" redcap:CustomLabel=""/>
+		</redcap:RepeatingInstruments>
+	</redcap:RepeatingInstrumentsAndEvents>
+	<redcap:DataAccessGroupsGroup>
+		<redcap:DataAccessGroups group_name="DAG A"/>
+		<redcap:DataAccessGroups group_name="DAG B"/>
+	</redcap:DataAccessGroupsGroup>
+</GlobalVariables>
+<MetaDataVersion OID="Metadata.MDOEExample_2020-09-24_1452" Name="MDOE Example" redcap:RecordIdField="participant_id">
+	<Protocol>
+		<StudyEventRef StudyEventOID="Event.initial_data_arm_1" OrderNumber="1" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.week_1_arm_1" OrderNumber="2" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.week_2_arm_1" OrderNumber="3" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.week_3_arm_1" OrderNumber="4" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.week_4_arm_1" OrderNumber="5" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.week_5_arm_1" OrderNumber="6" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.final_data_arm_1" OrderNumber="7" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.intial_data_clone_arm_1" OrderNumber="8" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.final_copy_arm_1" OrderNumber="9" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.repeat_form_arm_1" OrderNumber="10" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.repeat_event_arm_1" OrderNumber="11" Mandatory="No"/>
+		<StudyEventRef StudyEventOID="Event.other_arm_arm_2" OrderNumber="12" Mandatory="No"/>
+	</Protocol>
+	<StudyEventDef OID="Event.initial_data_arm_1" Name="Initial Data" Type="Common" Repeating="No" redcap:EventName="Initial Data" redcap:CustomEventLabel="" redcap:UniqueEventName="initial_data_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="1" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prescreening_survey" OrderNumber="1" Mandatory="No" redcap:FormName="prescreening_survey"/>
+		<FormRef FormOID="Form.participant_info_survey" OrderNumber="2" Mandatory="No" redcap:FormName="participant_info_survey"/>
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="3" Mandatory="No" redcap:FormName="prequestionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.week_1_arm_1" Name="Week 1" Type="Common" Repeating="No" redcap:EventName="Week 1" redcap:CustomEventLabel="" redcap:UniqueEventName="week_1_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="2" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.week_2_arm_1" Name="Week 2" Type="Common" Repeating="No" redcap:EventName="Week 2" redcap:CustomEventLabel="" redcap:UniqueEventName="week_2_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="3" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.week_3_arm_1" Name="Week 3" Type="Common" Repeating="No" redcap:EventName="Week 3" redcap:CustomEventLabel="" redcap:UniqueEventName="week_3_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="4" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.week_4_arm_1" Name="Week 4" Type="Common" Repeating="No" redcap:EventName="Week 4" redcap:CustomEventLabel="" redcap:UniqueEventName="week_4_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="5" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.week_5_arm_1" Name="Week 5" Type="Common" Repeating="No" redcap:EventName="Week 5" redcap:CustomEventLabel="" redcap:UniqueEventName="week_5_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="6" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.final_data_arm_1" Name="Final Data" Type="Common" Repeating="No" redcap:EventName="Final Data" redcap:CustomEventLabel="" redcap:UniqueEventName="final_data_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="7" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.completion_data" OrderNumber="2" Mandatory="No" redcap:FormName="completion_data"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.intial_data_clone_arm_1" Name="intial data clone" Type="Common" Repeating="No" redcap:EventName="intial data clone" redcap:CustomEventLabel="" redcap:UniqueEventName="intial_data_clone_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="8" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prescreening_survey" OrderNumber="1" Mandatory="No" redcap:FormName="prescreening_survey"/>
+		<FormRef FormOID="Form.participant_info_survey" OrderNumber="2" Mandatory="No" redcap:FormName="participant_info_survey"/>
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="3" Mandatory="No" redcap:FormName="prequestionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.final_copy_arm_1" Name="Final Copy" Type="Common" Repeating="No" redcap:EventName="Final Copy" redcap:CustomEventLabel="" redcap:UniqueEventName="final_copy_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="20" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.completion_data" OrderNumber="2" Mandatory="No" redcap:FormName="completion_data"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.repeat_form_arm_1" Name="Repeat Form" Type="Common" Repeating="No" redcap:EventName="Repeat Form" redcap:CustomEventLabel="" redcap:UniqueEventName="repeat_form_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="21" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.repeat_event_arm_1" Name="Repeat Event" Type="Common" Repeating="No" redcap:EventName="Repeat Event" redcap:CustomEventLabel="" redcap:UniqueEventName="repeat_event_arm_1" redcap:ArmNum="1" redcap:ArmName="Arm 1" redcap:DayOffset="22" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<StudyEventDef OID="Event.other_arm_arm_2" Name="Other Arm" Type="Common" Repeating="No" redcap:EventName="Other Arm" redcap:CustomEventLabel="" redcap:UniqueEventName="other_arm_arm_2" redcap:ArmNum="2" redcap:ArmName="Arm 2" redcap:DayOffset="23" redcap:OffsetMin="0" redcap:OffsetMax="0">
+		<FormRef FormOID="Form.prequestionnaire" OrderNumber="1" Mandatory="No" redcap:FormName="prequestionnaire"/>
+		<FormRef FormOID="Form.participant_morale_questionnaire" OrderNumber="2" Mandatory="No" redcap:FormName="participant_morale_questionnaire"/>
+	</StudyEventDef>
+	<FormDef OID="Form.prescreening_survey" Name="Pre-Screening Survey" Repeating="No" redcap:FormName="prescreening_survey">
+		<ItemGroupRef ItemGroupOID="prescreening_survey.participant_id" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="prescreening_survey.prescreening_survey_timestamp" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="prescreening_survey.dob" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="prescreening_survey.email" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="prescreening_survey.prescreening_survey_complete" Mandatory="No"/>
+	</FormDef>
+	<FormDef OID="Form.participant_info_survey" Name="Participant Info Survey" Repeating="No" redcap:FormName="participant_info_survey">
+		<ItemGroupRef ItemGroupOID="participant_info_survey.participant_info_survey_timestamp" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_info_survey.first_name" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_info_survey.last_name" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_info_survey.participant_info_survey_complete" Mandatory="No"/>
+	</FormDef>
+	<FormDef OID="Form.prequestionnaire" Name="Pre-Questionnaire" Repeating="No" redcap:FormName="prequestionnaire">
+		<ItemGroupRef ItemGroupOID="prequestionnaire.has_doc" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="prequestionnaire.prequestionnaire_complete" Mandatory="No"/>
+	</FormDef>
+	<FormDef OID="Form.participant_morale_questionnaire" Name="Participant Morale Questionnaire" Repeating="No" redcap:FormName="participant_morale_questionnaire">
+		<ItemGroupRef ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_timestamp" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_morale_questionnaire.pmq1" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_morale_questionnaire.pmq2" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_morale_questionnaire.choices" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_morale_questionnaire.life" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" Mandatory="No"/>
+	</FormDef>
+	<FormDef OID="Form.completion_data" Name="Completion Data (to be entered by study personnel only)" Repeating="No" redcap:FormName="completion_data">
+		<ItemGroupRef ItemGroupOID="completion_data.complete_study" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="completion_data.withdraw_date" Mandatory="No"/>
+		<ItemGroupRef ItemGroupOID="completion_data.completion_data_complete" Mandatory="No"/>
+	</FormDef>
+	<ItemGroupDef OID="prescreening_survey.participant_id" Name="Pre-Screening Survey" Repeating="No">
+		<ItemRef ItemOID="participant_id" Mandatory="No" redcap:Variable="participant_id"/>
+		<ItemRef ItemOID="redcap_survey_identifier" Mandatory="No" redcap:Variable="redcap_survey_identifier"/>
+		<ItemRef ItemOID="prescreening_survey_timestamp" Mandatory="No" redcap:Variable="prescreening_survey_timestamp"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="prescreening_survey.prescreening_survey_timestamp" Name="" Repeating="No">
+		<ItemRef ItemOID="prescreening_survey_timestamp" Mandatory="No" redcap:Variable="prescreening_survey_timestamp"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="prescreening_survey.dob" Name="Please fill out the information below." Repeating="No">
+		<ItemRef ItemOID="dob" Mandatory="No" redcap:Variable="dob"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="prescreening_survey.email" Name="Pre-Screening Survey" Repeating="No">
+		<ItemRef ItemOID="email" Mandatory="No" redcap:Variable="email"/>
+		<ItemRef ItemOID="has_diabetes" Mandatory="No" redcap:Variable="has_diabetes"/>
+		<ItemRef ItemOID="consent___1" Mandatory="No" redcap:Variable="consent"/>
+		<ItemRef ItemOID="consent___2" Mandatory="No" redcap:Variable="consent"/>
+		<ItemRef ItemOID="consent___3" Mandatory="No" redcap:Variable="consent"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="prescreening_survey.prescreening_survey_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="prescreening_survey_complete" Mandatory="No" redcap:Variable="prescreening_survey_complete"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_info_survey.participant_info_survey_timestamp" Name="" Repeating="No">
+		<ItemRef ItemOID="participant_info_survey_timestamp" Mandatory="No" redcap:Variable="participant_info_survey_timestamp"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_info_survey.first_name" Name="As a participant in this study, please answer the questions below. Thank you!" Repeating="No">
+		<ItemRef ItemOID="first_name" Mandatory="No" redcap:Variable="first_name"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_info_survey.last_name" Name="Participant Info Survey" Repeating="No">
+		<ItemRef ItemOID="last_name" Mandatory="No" redcap:Variable="last_name"/>
+		<ItemRef ItemOID="address" Mandatory="No" redcap:Variable="address"/>
+		<ItemRef ItemOID="telephone_1" Mandatory="No" redcap:Variable="telephone_1"/>
+		<ItemRef ItemOID="ethnicity" Mandatory="No" redcap:Variable="ethnicity"/>
+		<ItemRef ItemOID="race" Mandatory="No" redcap:Variable="race"/>
+		<ItemRef ItemOID="sex" Mandatory="No" redcap:Variable="sex"/>
+		<ItemRef ItemOID="height" Mandatory="No" redcap:Variable="height"/>
+		<ItemRef ItemOID="weight" Mandatory="No" redcap:Variable="weight"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_info_survey.participant_info_survey_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="participant_info_survey_complete" Mandatory="No" redcap:Variable="participant_info_survey_complete"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="prequestionnaire.has_doc" Name="Pre-Questionnaire" Repeating="No">
+		<ItemRef ItemOID="has_doc" Mandatory="No" redcap:Variable="has_doc"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="prequestionnaire.prequestionnaire_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="prequestionnaire_complete" Mandatory="No" redcap:Variable="prequestionnaire_complete"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_morale_questionnaire.participant_morale_questionnaire_timestamp" Name="" Repeating="No">
+		<ItemRef ItemOID="participant_morale_questionnaire_timestamp" Mandatory="No" redcap:Variable="participant_morale_questionnaire_timestamp"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_morale_questionnaire.pmq1" Name="As a participant in this study, please answer the questions below concerning the PAST WEEK. Thank you!" Repeating="No">
+		<ItemRef ItemOID="pmq1" Mandatory="No" redcap:Variable="pmq1"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_morale_questionnaire.pmq2" Name="Participant Morale Questionnaire" Repeating="No">
+		<ItemRef ItemOID="pmq2" Mandatory="No" redcap:Variable="pmq2"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_morale_questionnaire.choices" Name="Concerning the past week, how do you feel about ..." Repeating="No">
+		<ItemRef ItemOID="choices" Mandatory="No" redcap:Variable="choices"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_morale_questionnaire.life" Name="Participant Morale Questionnaire" Repeating="No">
+		<ItemRef ItemOID="life" Mandatory="No" redcap:Variable="life"/>
+		<ItemRef ItemOID="job" Mandatory="No" redcap:Variable="job"/>
+		<ItemRef ItemOID="family" Mandatory="No" redcap:Variable="family"/>
+		<ItemRef ItemOID="doc_upload" Mandatory="No" redcap:Variable="doc_upload"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="participant_morale_questionnaire.participant_morale_questionnaire_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="participant_morale_questionnaire_complete" Mandatory="No" redcap:Variable="participant_morale_questionnaire_complete"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="completion_data.complete_study" Name="This form is to be filled out by study personnel." Repeating="No">
+		<ItemRef ItemOID="complete_study" Mandatory="No" redcap:Variable="complete_study"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="completion_data.withdraw_date" Name="Completion Data (to be entered by study personnel only)" Repeating="No">
+		<ItemRef ItemOID="withdraw_date" Mandatory="No" redcap:Variable="withdraw_date"/>
+		<ItemRef ItemOID="withdraw_reason" Mandatory="No" redcap:Variable="withdraw_reason"/>
+		<ItemRef ItemOID="date_visit_4" Mandatory="No" redcap:Variable="date_visit_4"/>
+		<ItemRef ItemOID="discharge_date_4" Mandatory="No" redcap:Variable="discharge_date_4"/>
+		<ItemRef ItemOID="discharge_summary_4" Mandatory="No" redcap:Variable="discharge_summary_4"/>
+		<ItemRef ItemOID="study_comments" Mandatory="No" redcap:Variable="study_comments"/>
+		<ItemRef ItemOID="sign" Mandatory="No" redcap:Variable="sign"/>
+	</ItemGroupDef>
+	<ItemGroupDef OID="completion_data.completion_data_complete" Name="Form Status" Repeating="No">
+		<ItemRef ItemOID="completion_data_complete" Mandatory="No" redcap:Variable="completion_data_complete"/>
+	</ItemGroupDef>
+	<ItemDef OID="participant_id" Name="participant_id" DataType="text" Length="999" redcap:Variable="participant_id" redcap:FieldType="text">
+		<Question><TranslatedText>Participant ID</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="redcap_survey_identifier" Name="redcap_survey_identifier" DataType="text" Length="999" redcap:Variable="redcap_survey_identifier">
+		<Question><TranslatedText>Survey Identifier</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="prescreening_survey_timestamp" Name="prescreening_survey_timestamp" DataType="datetime" Length="999" redcap:Variable="prescreening_survey_timestamp">
+		<Question><TranslatedText>Survey Timestamp</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="prescreening_survey_timestamp" Name="prescreening_survey_timestamp" DataType="datetime" Length="999" redcap:Variable="prescreening_survey_timestamp">
+		<Question><TranslatedText>Survey Timestamp</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="dob" Name="dob" DataType="date" Length="999" redcap:Variable="dob" redcap:FieldType="text" redcap:TextValidationType="date_ymd" redcap:SectionHeader="Please fill out the information below.">
+		<Question><TranslatedText>Date of birth</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="email" Name="email" DataType="text" Length="999" redcap:Variable="email" redcap:FieldType="text" redcap:TextValidationType="email" redcap:Identifier="y">
+		<Question><TranslatedText>E-mail address</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="has_diabetes" Name="has_diabetes" DataType="boolean" Length="1" redcap:Variable="has_diabetes" redcap:FieldType="truefalse">
+		<Question><TranslatedText>I currently have Type 2 Diabetes</TranslatedText></Question>
+		<CodeListRef CodeListOID="has_diabetes.choices"/>
+	</ItemDef>
+	<ItemDef OID="consent___1" Name="consent___1" DataType="boolean" Length="1" redcap:Variable="consent" redcap:FieldType="checkbox">
+		<Question><TranslatedText>By checking this box, I certify that I am at least 18 years old and that I give my consent freely to participate in this study.</TranslatedText></Question>
+		<CodeListRef CodeListOID="consent___1.choices"/>
+	</ItemDef>
+	<ItemDef OID="consent___2" Name="consent___2" DataType="boolean" Length="1" redcap:Variable="consent" redcap:FieldType="checkbox">
+		<Question><TranslatedText>By checking this box, I certify that I am at least 18 years old and that I give my consent freely to participate in this study.</TranslatedText></Question>
+		<CodeListRef CodeListOID="consent___2.choices"/>
+	</ItemDef>
+	<ItemDef OID="consent___3" Name="consent___3" DataType="boolean" Length="1" redcap:Variable="consent" redcap:FieldType="checkbox">
+		<Question><TranslatedText>By checking this box, I certify that I am at least 18 years old and that I give my consent freely to participate in this study.</TranslatedText></Question>
+		<CodeListRef CodeListOID="consent___3.choices"/>
+	</ItemDef>
+	<ItemDef OID="prescreening_survey_complete" Name="prescreening_survey_complete" DataType="text" Length="1" redcap:Variable="prescreening_survey_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="prescreening_survey_complete.choices"/>
+	</ItemDef>
+	<ItemDef OID="participant_info_survey_timestamp" Name="participant_info_survey_timestamp" DataType="datetime" Length="999" redcap:Variable="participant_info_survey_timestamp">
+		<Question><TranslatedText>Survey Timestamp</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="first_name" Name="first_name" DataType="text" Length="999" redcap:Variable="first_name" redcap:FieldType="text" redcap:SectionHeader="As a participant in this study, please answer the questions below. Thank you!" redcap:Identifier="y">
+		<Question><TranslatedText>First Name</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="last_name" Name="last_name" DataType="text" Length="999" redcap:Variable="last_name" redcap:FieldType="text" redcap:Identifier="y">
+		<Question><TranslatedText>Last Name</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="address" Name="address" DataType="text" Length="999" redcap:Variable="address" redcap:FieldType="textarea" redcap:Identifier="y">
+		<Question><TranslatedText>Street, City, State, ZIP</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="telephone_1" Name="telephone_1" DataType="text" Length="999" redcap:Variable="telephone_1" redcap:FieldType="text" redcap:TextValidationType="phone" redcap:FieldNote="Include Area Code" redcap:Identifier="y">
+		<Question><TranslatedText>Phone number</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="ethnicity" Name="ethnicity" DataType="text" Length="1" redcap:Variable="ethnicity" redcap:FieldType="radio" redcap:CustomAlignment="LH">
+		<Question><TranslatedText>Ethnicity</TranslatedText></Question>
+		<CodeListRef CodeListOID="ethnicity.choices"/>
+	</ItemDef>
+	<ItemDef OID="race" Name="race" DataType="text" Length="1" redcap:Variable="race" redcap:FieldType="select">
+		<Question><TranslatedText>Race</TranslatedText></Question>
+		<CodeListRef CodeListOID="race.choices"/>
+	</ItemDef>
+	<ItemDef OID="sex" Name="sex" DataType="text" Length="1" redcap:Variable="sex" redcap:FieldType="radio">
+		<Question><TranslatedText>Sex</TranslatedText></Question>
+		<CodeListRef CodeListOID="sex.choices"/>
+	</ItemDef>
+	<ItemDef OID="height" Name="height" DataType="float" Length="999" SignificantDigits="1" redcap:Variable="height" redcap:FieldType="text" redcap:TextValidationType="float">
+		<Question><TranslatedText>Height (cm)</TranslatedText></Question>
+		<RangeCheck Comparator="GE" SoftHard="Soft">
+			<CheckValue>130</CheckValue>
+			<ErrorMessage><TranslatedText>The value you provided is outside the suggested range. (130 - 215). This value is admissible, but you may wish to double check it.</TranslatedText></ErrorMessage>
+		</RangeCheck>
+		<RangeCheck Comparator="LE" SoftHard="Soft">
+			<CheckValue>215</CheckValue>
+			<ErrorMessage><TranslatedText>The value you provided is outside the suggested range. (130 - 215). This value is admissible, but you may wish to double check it.</TranslatedText></ErrorMessage>
+		</RangeCheck>
+	</ItemDef>
+	<ItemDef OID="weight" Name="weight" DataType="integer" Length="999" redcap:Variable="weight" redcap:FieldType="text" redcap:TextValidationType="int">
+		<Question><TranslatedText>Weight (kilograms)</TranslatedText></Question>
+		<RangeCheck Comparator="GE" SoftHard="Soft">
+			<CheckValue>35</CheckValue>
+			<ErrorMessage><TranslatedText>The value you provided is outside the suggested range. (35 - 200). This value is admissible, but you may wish to double check it.</TranslatedText></ErrorMessage>
+		</RangeCheck>
+		<RangeCheck Comparator="LE" SoftHard="Soft">
+			<CheckValue>200</CheckValue>
+			<ErrorMessage><TranslatedText>The value you provided is outside the suggested range. (35 - 200). This value is admissible, but you may wish to double check it.</TranslatedText></ErrorMessage>
+		</RangeCheck>
+	</ItemDef>
+	<ItemDef OID="participant_info_survey_complete" Name="participant_info_survey_complete" DataType="text" Length="1" redcap:Variable="participant_info_survey_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="participant_info_survey_complete.choices"/>
+	</ItemDef>
+	<ItemDef OID="has_doc" Name="has_doc" DataType="boolean" Length="1" redcap:Variable="has_doc" redcap:FieldType="yesno">
+		<Question><TranslatedText>Does this event have a document attached?</TranslatedText></Question>
+		<CodeListRef CodeListOID="has_doc.choices"/>
+	</ItemDef>
+	<ItemDef OID="prequestionnaire_complete" Name="prequestionnaire_complete" DataType="text" Length="1" redcap:Variable="prequestionnaire_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="prequestionnaire_complete.choices"/>
+	</ItemDef>
+	<ItemDef OID="participant_morale_questionnaire_timestamp" Name="participant_morale_questionnaire_timestamp" DataType="datetime" Length="999" redcap:Variable="participant_morale_questionnaire_timestamp">
+		<Question><TranslatedText>Survey Timestamp</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="pmq1" Name="pmq1" DataType="text" Length="1" redcap:Variable="pmq1" redcap:FieldType="select" redcap:SectionHeader="As a participant in this study, please answer the questions below concerning the PAST WEEK. Thank you!">
+		<Question><TranslatedText>On average, how many pills did you take each day last week?</TranslatedText></Question>
+		<CodeListRef CodeListOID="pmq1.choices"/>
+	</ItemDef>
+	<ItemDef OID="pmq2" Name="pmq2" DataType="text" Length="1" redcap:Variable="pmq2" redcap:FieldType="select">
+		<Question><TranslatedText>Using the handout, which level of dependence do you feel you are currently at?</TranslatedText></Question>
+		<CodeListRef CodeListOID="pmq2.choices"/>
+	</ItemDef>
+	<ItemDef OID="choices" Name="choices" DataType="text" Length="1" redcap:Variable="choices" redcap:FieldType="radio" redcap:SectionHeader="Concerning the past week, how do you feel about ..." redcap:MatrixGroupName="feelings_matrix">
+		<Question><TranslatedText>The choices you made</TranslatedText></Question>
+		<CodeListRef CodeListOID="choices.choices"/>
+	</ItemDef>
+	<ItemDef OID="life" Name="life" DataType="text" Length="1" redcap:Variable="life" redcap:FieldType="radio" redcap:MatrixGroupName="feelings_matrix">
+		<Question><TranslatedText>Your life overall</TranslatedText></Question>
+		<CodeListRef CodeListOID="life.choices"/>
+	</ItemDef>
+	<ItemDef OID="job" Name="job" DataType="text" Length="1" redcap:Variable="job" redcap:FieldType="radio" redcap:MatrixGroupName="feelings_matrix">
+		<Question><TranslatedText>Your job</TranslatedText></Question>
+		<CodeListRef CodeListOID="job.choices"/>
+	</ItemDef>
+	<ItemDef OID="family" Name="family" DataType="text" Length="1" redcap:Variable="family" redcap:FieldType="radio" redcap:MatrixGroupName="feelings_matrix">
+		<Question><TranslatedText>Your family life</TranslatedText></Question>
+		<CodeListRef CodeListOID="family.choices"/>
+	</ItemDef>
+	<ItemDef OID="doc_upload" Name="doc_upload" DataType="text" Length="999" redcap:Variable="doc_upload" redcap:FieldType="file">
+		<Question><TranslatedText>doc_upload</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="participant_morale_questionnaire_complete" Name="participant_morale_questionnaire_complete" DataType="text" Length="1" redcap:Variable="participant_morale_questionnaire_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="participant_morale_questionnaire_complete.choices"/>
+	</ItemDef>
+	<ItemDef OID="complete_study" Name="complete_study" DataType="boolean" Length="1" redcap:Variable="complete_study" redcap:FieldType="yesno" redcap:SectionHeader="This form is to be filled out by study personnel.">
+		<Question><TranslatedText>Has patient completed study?</TranslatedText></Question>
+		<CodeListRef CodeListOID="complete_study.choices"/>
+	</ItemDef>
+	<ItemDef OID="withdraw_date" Name="withdraw_date" DataType="date" Length="999" redcap:Variable="withdraw_date" redcap:FieldType="text" redcap:TextValidationType="date_ymd">
+		<Question><TranslatedText>Put a date if patient withdrew study</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="withdraw_reason" Name="withdraw_reason" DataType="text" Length="1" redcap:Variable="withdraw_reason" redcap:FieldType="select">
+		<Question><TranslatedText>Reason patient withdrew from study</TranslatedText></Question>
+		<CodeListRef CodeListOID="withdraw_reason.choices"/>
+	</ItemDef>
+	<ItemDef OID="date_visit_4" Name="date_visit_4" DataType="date" Length="999" redcap:Variable="date_visit_4" redcap:FieldType="text" redcap:TextValidationType="date_ymd">
+		<Question><TranslatedText>Date of last visit</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="discharge_date_4" Name="discharge_date_4" DataType="date" Length="999" redcap:Variable="discharge_date_4" redcap:FieldType="text" redcap:TextValidationType="date_ymd">
+		<Question><TranslatedText>Date of hospital discharge</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="discharge_summary_4" Name="discharge_summary_4" DataType="text" Length="1" redcap:Variable="discharge_summary_4" redcap:FieldType="select">
+		<Question><TranslatedText>Discharge summary in patients binder?</TranslatedText></Question>
+		<CodeListRef CodeListOID="discharge_summary_4.choices"/>
+	</ItemDef>
+	<ItemDef OID="study_comments" Name="study_comments" DataType="text" Length="999" redcap:Variable="study_comments" redcap:FieldType="textarea">
+		<Question><TranslatedText>Comments</TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="sign" Name="sign" DataType="text" Length="999" redcap:Variable="sign" redcap:FieldType="file" redcap:TextValidationType="signature">
+		<Question><TranslatedText></TranslatedText></Question>
+	</ItemDef>
+	<ItemDef OID="completion_data_complete" Name="completion_data_complete" DataType="text" Length="1" redcap:Variable="completion_data_complete" redcap:FieldType="select" redcap:SectionHeader="Form Status">
+		<Question><TranslatedText>Complete?</TranslatedText></Question>
+		<CodeListRef CodeListOID="completion_data_complete.choices"/>
+	</ItemDef>
+	<CodeList OID="has_diabetes.choices" Name="has_diabetes" DataType="boolean" redcap:Variable="has_diabetes">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>True</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>False</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="consent___1.choices" Name="consent___1" DataType="boolean" redcap:Variable="consent" redcap:CheckboxChoices="1, I consent | 2, Contact me | 3, Store samples">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Checked</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Unchecked</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="consent___2.choices" Name="consent___2" DataType="boolean" redcap:Variable="consent" redcap:CheckboxChoices="1, I consent | 2, Contact me | 3, Store samples">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Checked</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Unchecked</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="consent___3.choices" Name="consent___3" DataType="boolean" redcap:Variable="consent" redcap:CheckboxChoices="1, I consent | 2, Contact me | 3, Store samples">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Checked</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Unchecked</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="prescreening_survey_complete.choices" Name="prescreening_survey_complete" DataType="text" redcap:Variable="prescreening_survey_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="ethnicity.choices" Name="ethnicity" DataType="text" redcap:Variable="ethnicity">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Hispanic or Latino</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>NOT Hispanic or Latino</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Unknown / Not Reported</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="race.choices" Name="race" DataType="text" redcap:Variable="race">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>American Indian/Alaska Native</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Asian</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Native Hawaiian or Other Pacific Islander</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Black or African American</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>White</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="5"><Decode><TranslatedText>More Than One Race</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="6"><Decode><TranslatedText>Unknown / Not Reported</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="sex.choices" Name="sex" DataType="text" redcap:Variable="sex">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Female</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Male</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="participant_info_survey_complete.choices" Name="participant_info_survey_complete" DataType="text" redcap:Variable="participant_info_survey_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="has_doc.choices" Name="has_doc" DataType="boolean" redcap:Variable="has_doc">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Yes</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>No</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="prequestionnaire_complete.choices" Name="prequestionnaire_complete" DataType="text" redcap:Variable="prequestionnaire_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="pmq1.choices" Name="pmq1" DataType="text" redcap:Variable="pmq1">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Less than 5</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>5-10</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>6-15</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Over 15</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="pmq2.choices" Name="pmq2" DataType="text" redcap:Variable="pmq2">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>0</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>1</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>2</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>3</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>4</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="5"><Decode><TranslatedText>5</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="choices.choices" Name="choices" DataType="text" redcap:Variable="choices">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Not satisfied at all</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Somewhat dissatisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Indifferent</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>Somewhat satisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="5"><Decode><TranslatedText>Very satisfied</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="life.choices" Name="life" DataType="text" redcap:Variable="life">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Not satisfied at all</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Somewhat dissatisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Indifferent</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>Somewhat satisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="5"><Decode><TranslatedText>Very satisfied</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="job.choices" Name="job" DataType="text" redcap:Variable="job">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Not satisfied at all</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Somewhat dissatisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Indifferent</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>Somewhat satisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="5"><Decode><TranslatedText>Very satisfied</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="family.choices" Name="family" DataType="text" redcap:Variable="family">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Not satisfied at all</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Somewhat dissatisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Indifferent</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>Somewhat satisfied</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="5"><Decode><TranslatedText>Very satisfied</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="participant_morale_questionnaire_complete.choices" Name="participant_morale_questionnaire_complete" DataType="text" redcap:Variable="participant_morale_questionnaire_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="complete_study.choices" Name="complete_study" DataType="boolean" redcap:Variable="complete_study">
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Yes</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>No</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="withdraw_reason.choices" Name="withdraw_reason" DataType="text" redcap:Variable="withdraw_reason">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Non-compliance</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Did not wish to continue in study</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Could not tolerate the supplement</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="3"><Decode><TranslatedText>Hospitalization</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="4"><Decode><TranslatedText>Other</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="discharge_summary_4.choices" Name="discharge_summary_4" DataType="text" redcap:Variable="discharge_summary_4">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>No</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Yes</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+	<CodeList OID="completion_data_complete.choices" Name="completion_data_complete" DataType="text" redcap:Variable="completion_data_complete">
+		<CodeListItem CodedValue="0"><Decode><TranslatedText>Incomplete</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="1"><Decode><TranslatedText>Unverified</TranslatedText></Decode></CodeListItem>
+		<CodeListItem CodedValue="2"><Decode><TranslatedText>Complete</TranslatedText></Decode></CodeListItem>
+	</CodeList>
+</MetaDataVersion>
+</Study>
+<ClinicalData StudyOID="Project.MDOEExample" MetaDataVersionOID="Metadata.MDOEExample_2020-09-24_1452">
+	<SubjectData SubjectKey="1" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="2" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="2"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="3" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="3"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="4" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="4"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="5" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="6" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="6"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="7" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="7"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="8" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="8"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="9" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="9"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="10" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="11" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="11"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="redcap_data_access_group" Value="dag_a"/>
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+	<SubjectData SubjectKey="12" redcap:RecordIdField="participant_id">
+		<StudyEventData StudyEventOID="Event.initial_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="initial_data_arm_1">
+			<FormData FormOID="Form.prescreening_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prescreening_survey.participant_id" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_id" Value="12"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.dob" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="redcap_data_access_group" Value="dag_b"/>
+					<ItemData ItemOID="dob" Value="2019-09-10"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.email" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="email" Value="fake@email.com"/>
+					<ItemData ItemOID="has_diabetes" Value="0"/>
+					<ItemData ItemOID="consent___1" Value="1"/>
+					<ItemData ItemOID="consent___2" Value="0"/>
+					<ItemData ItemOID="consent___3" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prescreening_survey.prescreening_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prescreening_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_info_survey" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_info_survey.first_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="first_name" Value="First"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.last_name" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="last_name" Value="Last"/>
+					<ItemData ItemOID="address" Value="123 Fake St"/>
+					<ItemData ItemOID="telephone_1" Value="(415) 555-1234"/>
+					<ItemData ItemOID="ethnicity" Value="1"/>
+					<ItemData ItemOID="race" Value="5"/>
+					<ItemData ItemOID="sex" Value="1"/>
+					<ItemData ItemOID="height" Value="179"/>
+					<ItemData ItemOID="weight" Value="80"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_info_survey.participant_info_survey_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_info_survey_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_2_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_2_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.has_doc" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="has_doc" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+					<ItemDataBase64Binary ItemOID="doc_upload" redcap:DocName="test_doc.pdf" redcap:MimeType="application/pdf"><![CDATA[JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK]]></ItemDataBase64Binary>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="2"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+		<StudyEventData StudyEventOID="Event.week_3_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="week_3_arm_1">
+			<FormData FormOID="Form.prequestionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="prequestionnaire.prequestionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="prequestionnaire_complete" Value="0"/>
+				</ItemGroupData>
+			</FormData>
+			<FormData FormOID="Form.participant_morale_questionnaire" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq1" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq1" Value="1"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.pmq2" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="pmq2" Value="0"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.choices" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="choices" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.life" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="life" Value="5"/>
+					<ItemData ItemOID="job" Value="5"/>
+					<ItemData ItemOID="family" Value="5"/>
+				</ItemGroupData>
+				<ItemGroupData ItemGroupOID="participant_morale_questionnaire.participant_morale_questionnaire_complete" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="participant_morale_questionnaire_complete" Value="1"/>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	<StudyEventData StudyEventOID="Event.final_data_arm_1" StudyEventRepeatKey="1" redcap:UniqueEventName="final_data_arm_1">
+			<FormData FormOID="Form.completion_data" FormRepeatKey="1">
+				<ItemGroupData ItemGroupOID="completion_data.withdraw_date" ItemGroupRepeatKey="1">
+					<ItemData ItemOID="study_comments" Value="Signed"/>
+					<ItemDataBase64Binary ItemOID="sign" redcap:DocName="signature.png" redcap:MimeType="image/png"><![CDATA[iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAAAAADj8UOMAAAAEUlEQVR4nGMIJRIwjCqkr0IAYmCE0am75SgAAAAASUVORK5CYII=]]></ItemDataBase64Binary>
+				</ItemGroupData>
+			</FormData>
+		</StudyEventData>
+	</SubjectData>
+</ClinicalData>
+</ODM>
