@@ -2,8 +2,7 @@ Feature: F. Hand-built requests
   Tests 32-44 of TESTING.md, plus the internals checks 60 and 62. Requests go
   through the module's own JavaScript object, as in TESTING.md's console snippet.
   Test_User1 is an editor and Test_User3 is in DAG A. Tests 34-44 run as the
-  super user so that a module bug affecting other users does not hide them.
-  Test 33 is last because that bug makes it fail.
+  super user.
 
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"

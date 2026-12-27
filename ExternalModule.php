@@ -14,9 +14,13 @@ class MoveDataException extends \RuntimeException {}
 
 class ExternalModule extends AbstractExternalModule {
 
-    // Form-level data entry rights that allow editing (REDCap: 1 = view & edit,
-    // 3 = edit survey responses). 0 = no access, 2 = read only.
-    const EDITABLE_FORM_RIGHTS = [1, 3];
+    // Form-level data entry rights are stored either as a legacy level (0 = no
+    // access, 1 = view & edit, 2 = read only, 3 = edit survey responses) or,
+    // in newer REDCap versions, as a bit mask marked by 128 (1 = read only,
+    // 2 = view & edit, 8 = edit survey responses, 16 = delete).
+    const LEGACY_EDITABLE_FORM_RIGHTS = [1, 3];
+    const FORM_RIGHTS_BITMASK_MARKER = 128;
+    const FORM_RIGHTS_VIEW_EDIT_BIT = 2;
 
     function redcap_every_page_top($project_id) {
 
@@ -208,29 +212,35 @@ class ExternalModule extends AbstractExternalModule {
      * rights, so apply the user's form-level data entry rights here.
      *
      * getRights() returns core's user-rights row for the project
-     * (UserRights::getPrivileges()), whose 'forms' entry maps each form name
-     * to its data entry level: 0 = no access, 1 = view & edit, 2 = read only,
-     * 3 = edit survey responses. The framework does not document this shape.
+     * (UserRights::getPrivileges()), whose 'data_entry' entry is a string of
+     * [form_name,level] pairs. The framework does not document this shape.
      * If a REDCap upgrade changes it, this check fails closed with
      * error_rights_unavailable (and a server log entry) rather than allowing
-     * edits; update EDITABLE_FORM_RIGHTS or the lookup below to match.
+     * edits; update the lookup below to match.
      */
     private function assertUserMayEditForms(array $form_names) {
         $user = $this->getUser();
         if ($user->isSuperUser()) return;
 
-        $rights = $user->getRights();
-        if (!is_array($rights['forms'] ?? null)) {
-            error_log("Move Data to Other Event: user rights have no 'forms' array; cannot check form-level rights");
+        $data_entry = $user->getRights()['data_entry'] ?? null;
+        if (!is_string($data_entry)) {
+            error_log("Move Data to Other Event: user rights have no 'data_entry' string; cannot check form-level rights");
             throw new MoveDataException($this->tt('error_rights_unavailable'));
         }
 
-        $form_rights = $rights['forms'];
+        $form_rights = \UserRights::convertFormRightsToArray($data_entry);
         foreach ($form_names as $form_name) {
-            if (!in_array((int) ($form_rights[$form_name] ?? 0), self::EDITABLE_FORM_RIGHTS, true)) {
+            if (!$this->formRightAllowsEditing((int) ($form_rights[$form_name] ?? 0))) {
                 throw new MoveDataException($this->tt('error_no_form_rights', $form_name));
             }
         }
+    }
+
+    private function formRightAllowsEditing(int $level): bool {
+        if ($level < self::FORM_RIGHTS_BITMASK_MARKER) {
+            return in_array($level, self::LEGACY_EDITABLE_FORM_RIGHTS, true);
+        }
+        return ($level & self::FORM_RIGHTS_VIEW_EDIT_BIT) !== 0;
     }
 
     /**
@@ -247,7 +257,7 @@ class ExternalModule extends AbstractExternalModule {
     }
 
     /**
-     * REDCap::saveData() and the raw UPDATE in forceMigrateSourceFields() do
+     * REDCap::saveData() and the raw SQL in forceMigrateSourceFields() do
      * not honor locking, so refuse the move when the record is locked or any
      * selected form is locked or e-signed in an event the move would change.
      *
@@ -424,18 +434,22 @@ class ExternalModule extends AbstractExternalModule {
             $this->assertSaved(REDCap::saveData($project_id, 'array', $new_data, 'normal'), 'error_save_target');
             $log_message = "Migrated form(s) " . $form_names . " from event " . $source_event_id . " to " . $target_event_id;
 
-            // soft delete all data for each field
-            array_walk_recursive($source_data, function(&$value, $key) use ($record_pk) {
+            // Clear the source. saveData() only deletes a value when it is
+            // overwritten with '' (NULL is ignored). Saving a blank to a field
+            // that REDCap keeps the same in every event would blank the target
+            // too, so leave those for forceMigrateSourceFields().
+            $blanked_data = array_diff_key($source_data, array_flip($this->getSyncedFields($project_id)));
+            array_walk_recursive($blanked_data, function(&$value, $key) use ($record_pk) {
                     if ($key !== $record_pk) {
-                        $value = NULL;
+                        $value = '';
                     }
                 }
             );
-            $blanked = [$record_id => [$source_event_id => $source_data]];
+            $blanked = [$record_id => [$source_event_id => $blanked_data]];
             $this->assertSaved(REDCap::saveData($project_id, 'array', $blanked, 'overwrite'), 'error_clear_source');
 
-            // previous step did not delete documents, force their migration
-            $log_message = $this->forceMigrateSourceFields($get_data, $project_id, $record_id, $source_event_id, $target_event_id, $log_message);
+            // Documents and any other values saveData() left behind
+            $log_message = $this->forceMigrateSourceFields($fields, $project_id, $record_id, $source_event_id, $target_event_id, $log_message);
         } else {
             // Create copies of edocs for cloning
             // necessary as if a cloned form containing an edoc is deleted, the file which all clones reference is also purged
@@ -485,14 +499,46 @@ class ExternalModule extends AbstractExternalModule {
     }
 
     /**
-     * Move file-upload and signature values that saveData() leaves behind.
+     * Fields that saveData() copies to every event of the arm: survey
+     * invitation email fields, the Multi-Language Management language field
+     * and the secondary unique field.
+     */
+    private function getSyncedFields($project_id): array {
+        $project = new \Project($project_id);
+        $fields = array_values($project->getSurveyEmailInvitationFields(true));
+        $fields[] = \MultiLanguageManagement\MultiLanguage::getDesignatedField($project_id);
+        $fields[] = $project->project['secondary_pk'] ?? null;
+
+        return array_values(array_unique(array_filter($fields)));
+    }
+
+    /**
+     * Names of the fields among $fields that have a stored value in an event.
+     */
+    private function getStoredFieldNames(string $data_table, $project_id, $record_id, $event_id, array $fields): array {
+        $query = $this->createQuery();
+        $query->add("SELECT DISTINCT field_name FROM $data_table WHERE project_id = ? AND event_id = ? AND record = ? AND",
+            [$project_id, $event_id, $record_id]);
+        $query->addInClause('field_name', $fields);
+        $result = $query->execute();
+
+        $names = [];
+        while ($row = $result->fetch_assoc()) {
+            $names[] = $row['field_name'];
+        }
+        return $names;
+    }
+
+    /**
+     * Finish a migrate for the values that saveData() leaves in the source:
+     * move those the target lacks (file uploads and signatures) and delete
+     * those the target already holds (e.g. fields synced across events or
+     * recalculated in the target).
      *
      * Why raw SQL: REDCap::saveData() skips file-upload fields by default and
-     * will not clear them when the source is overwritten with blanks, so after
-     * the two saveData() calls in moveEvent() the source event still holds the
-     * document ids and the target event has none. REDCap offers no public API
-     * to re-point an existing edoc to another event, so this re-assigns the
-     * remaining rows' event_id in the project's data table directly
+     * will not clear them when the source is overwritten with blanks, and
+     * REDCap offers no public API to re-point an existing edoc to another
+     * event. This changes the project's data table directly
      * (REDCap::getDataTable(), redcap_data or redcap_dataN since REDCap 14).
      *
      * What it bypasses: core logging/Data History for these fields (the move
@@ -500,44 +546,42 @@ class ExternalModule extends AbstractExternalModule {
      * core bookkeeping tied to saving a value. Document storage itself
      * (redcap_edocs_metadata) is keyed by doc_id and is unaffected.
      *
-     * Upgrade risk: if REDCap changes how file values are stored in the data
-     * table, or starts moving/clearing them in saveData(), revisit this.
+     * Upgrade risk: if REDCap changes how values are stored in the data table,
+     * or starts moving/clearing files in saveData(), revisit this.
      */
-    function forceMigrateSourceFields($get_data, $project_id, $record_id, $source_event_id, $target_event_id, $log_message) {
-        $check_old = REDCap::getData($get_data)[$record_id][$source_event_id] ?? [];
+    private function forceMigrateSourceFields(array $fields, $project_id, $record_id, $source_event_id, $target_event_id, $log_message) {
+        $data_table = REDCap::getDataTable($project_id);
+        $this->assertDataTableName($data_table);
 
-        $redcap_data_table = REDCap::getDataTable($project_id);
-        $this->assertDataTableName($redcap_data_table);
+        // The record's primary key stays where it is
+        $fields = array_values(array_diff($fields, [REDCap::getRecordIdField()]));
+        if ($fields === []) return $log_message;
 
-        // check for fields which did not transfer
-        $revisit_fields = [];
-        foreach ($check_old as $field => $value) {
-            if ($value !== '' && $value !== '0' && $value !== NULL &&
-                $field != REDCap::getRecordIdField()) {
-                    array_push($revisit_fields, $field);
-            }
-        }
+        $leftover = $this->getStoredFieldNames($data_table, $project_id, $record_id, $source_event_id, $fields);
+        if ($leftover === []) return $log_message;
 
-        if ($revisit_fields !== [])  {
-            // Raw SQL to transfer docs which do not transfer or delete with saveData
-            // explicitly excluding the record's primary key
-            $docs_xfer_sql = "UPDATE $redcap_data_table SET event_id = ?
-                WHERE project_id = ?
-                AND event_id = ?
-                AND record = ?
-                AND field_name NOT IN (?)";
+        $in_target = $this->getStoredFieldNames($data_table, $project_id, $record_id, $target_event_id, $leftover);
+        $to_move = array_values(array_diff($leftover, $in_target));
+        $to_delete = array_values(array_intersect($leftover, $in_target));
 
-            $docs_xfer_parameters = [$target_event_id, $project_id, $source_event_id, $record_id, REDCap::getRecordIdField()];
-
+        if ($to_move !== []) {
             $query = $this->createQuery();
-            $query->add($docs_xfer_sql, $docs_xfer_parameters);
-            $query->add('and')->addInClause('field_name', $revisit_fields);
-
+            $query->add("UPDATE $data_table SET event_id = ? WHERE project_id = ? AND event_id = ? AND record = ? AND",
+                [$target_event_id, $project_id, $source_event_id, $record_id]);
+            $query->addInClause('field_name', $to_move);
             $query->execute();
 
-            $revisit_fields = implode("', '", $revisit_fields);
-            $log_message .= ". Forced transfer of additional field(s): " . $revisit_fields;
+            $log_message .= ". Forced transfer of additional field(s): " . implode("', '", $to_move);
         }
+
+        if ($to_delete !== []) {
+            $query = $this->createQuery();
+            $query->add("DELETE FROM $data_table WHERE project_id = ? AND event_id = ? AND record = ? AND",
+                [$project_id, $source_event_id, $record_id]);
+            $query->addInClause('field_name', $to_delete);
+            $query->execute();
+        }
+
         return $log_message;
     }
 }

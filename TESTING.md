@@ -23,18 +23,6 @@ Differences from the manual steps:
 - **56:** only the version number is checked. **Refusing to enable on a REDCap below `redcap-version-min` is still manual.**
 - **57-62:** covered by the tests they point to.
 
-### Known failures (REDCap 17.5.10)
-
-These tests fail because of bugs in the module, not in the tests:
-
-| Failing scenario | Bug |
-|---|---|
-| E: test 26 (27-30 are then skipped); F: test 33 | Every user except a super user is refused. `getRights()` has no `forms` entry; form rights are in `data_entry`, where 129 means read only. |
-| C2 | A migrate leaves values of `0` (No, False, and so on) in the source event. |
-| C3 | A migrate stores values twice in the target event. |
-
-C2 and C3 share a cause: `saveData()` ignores the `NULL` values used to clear the source, so the raw SQL moves every remaining non-zero value instead of only files. A fix that blanks the source should also handle the survey invitation email field (`email` in the test project), which REDCap appears to keep the same across events: blanking it in the source blanked it in the target too.
-
 ## Setup
 
 - A REDCap dev instance at or above the module's `redcap-version-min` (see `config.json`). If you can, also run section A on REDCap 16.1.3 or later, where issue #22 appeared.
@@ -149,7 +137,7 @@ C2 and C3 share a cause: `saveData()` ignores the `NULL` values used to clear th
 
 The module relies on some REDCap behavior that isn't part of the documented module API. If any of the tests below misbehaves, check this list first.
 
-57. Test 26 refuses and test 29 succeeds → `getRights()['forms']` uses the levels the code expects (0 no access, 1 view & edit, 2 read only, 3 edit survey responses).
+57. Test 26 refuses and test 29 succeeds → `getRights()['data_entry']` holds the `[form,level]` pairs the code expects (legacy 0-3, or a bit mask where 128 marks the format and 2 means view & edit).
 58. Test 27 refuses and test 28 succeeds → `getRights()['record_delete']` works.
 59. Tests 45 and 46 → `\Project::isRepeatingFormOrEvent()` exists and works.
 60. Test 38 → `\Project::eventInfo[...]['arm_num']` works.

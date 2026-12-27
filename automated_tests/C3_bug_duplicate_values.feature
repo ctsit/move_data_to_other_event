@@ -1,7 +1,5 @@
-@module-bug
-Feature: C3. Module bug - a migrate stores values twice in the target event
-  Not visible on screen. This fails until the module blanks the source with a
-  value REDCap::saveData() acts on, so the raw SQL only moves file fields.
+Feature: C3. A migrate stores each value once
+  Duplicate rows are not visible on screen, so this checks the data table.
 
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"

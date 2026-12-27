@@ -3,9 +3,6 @@ Feature: E. Rights enforced on the server
   Test_User1 has Read Only on one form, Test_User2 has no Delete Records right,
   Test_User3 is in DAG A, and Test_User4 is a designer without Delete Records.
 
-  Known module bug: on REDCap 17.5.10 the user rights have no 'forms' array, so
-  every non-super user is refused. Tests 26-30 fail until that is fixed.
-
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"
     And I create a new project named "MDOE" by clicking on "New Project" in the menu bar, selecting "Practice / Just for fun" from the dropdown, choosing file "fixtures/mdoe_test_project.xml", and clicking the "Create Project" button
@@ -43,7 +40,6 @@ Feature: E. Rights enforced on the server
     And the user "Test_User3" is assigned to the data access group "DAG A"
     And the module's "allow_non_designers" project setting is on
 
-  # First: non-super users are blocked by a module bug, and a failure skips the rest
   @TM31
   Scenario: 31 - A super user with no project rights can migrate and clone
     Given I login to REDCap with the user "Test_Admin"
@@ -59,7 +55,7 @@ Feature: E. Rights enforced on the server
     And I choose the target event "Week 1" in the move dialog
     When I complete the move with "Migrate Form Data"
     Then record "4" on event "Week 1" should hold "participant_morale_questionnaire" data
-    And record "4" on event "Week 2" should hold no "participant_morale_questionnaire" data apart from zeros
+    And record "4" on event "Week 2" should hold no "participant_morale_questionnaire" data
 
   @TM26 @TM57
   Scenario: 26 - Read-only rights on a form refuse a migrate

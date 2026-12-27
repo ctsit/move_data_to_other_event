@@ -306,11 +306,6 @@ Given('record {string} on event {string} should hold no {string} data', (record,
     formData(record, event, form).then((data) => expect(data).to.deep.equal([]))
 })
 
-// For migrations affected by the zero-value bug (see C2_bug_zero_values_left_behind.feature)
-Given('record {string} on event {string} should hold no {string} data apart from zeros', (record, event, form) => {
-    formData(record, event, form).then((data) => expect(data.filter(([, value]) => value !== '0')).to.deep.equal([]))
-})
-
 Given('record {string} on event {string} should hold {string} data', (record, event, form) => {
     formData(record, event, form).then((data) => expect(data).to.not.be.empty)
 })

@@ -18,12 +18,14 @@ All notable changes to Move Data to Other Event will be documented in this file.
 - Only clear the source event after the data was saved to the target event
 - Refuse moves involving repeating forms or events, locked or e-signed forms, locked records, or events in different arms
 - Require the Delete Records right to migrate (clone does not need it)
+- Read form-level rights from the format REDCap actually returns, so users other than super users can move data
+- Migrate no longer leaves values of 0 in the source event or stores values twice in the target event
 - Keep the loading spinner from getting stuck on the dialog after a failed move
 
 ### Changed
 - Update to EM framework 16
 - Replace the migratedata.php page with the redcap_module_ajax hook
-- Use REDCap APIs to look up fields and file values instead of raw SQL; document the remaining raw UPDATE
+- Use REDCap APIs to look up fields and file values instead of raw SQL; document the remaining raw SQL
 - Make all user-facing text translatable via lang/English.ini
 
 

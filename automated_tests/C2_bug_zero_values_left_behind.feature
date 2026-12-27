@@ -1,7 +1,5 @@
-@module-bug
-Feature: C2. Module bug - a migrate leaves zero values in the source event
+Feature: C2. A migrate clears zero values from the source event
   TESTING.md tests 12, 14, 16 and 19 expect the source to be blank after a migrate.
-  This fails until the module clears values of 0 as well.
 
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"

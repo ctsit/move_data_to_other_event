@@ -49,9 +49,9 @@ Feature: C. Normal moves
     Then record "3" on event "intial data clone" should hold the "prescreening_survey" data remembered as "screening"
     And record "3" on event "intial data clone" should hold the "participant_info_survey" data remembered as "info"
     And record "3" on event "intial data clone" should hold the "prequestionnaire" data remembered as "preq"
-    And record "3" on event "Initial Data" should hold no "prescreening_survey" data apart from zeros
-    And record "3" on event "Initial Data" should hold no "participant_info_survey" data apart from zeros
-    And record "3" on event "Initial Data" should hold no "prequestionnaire" data apart from zeros
+    And record "3" on event "Initial Data" should hold no "prescreening_survey" data
+    And record "3" on event "Initial Data" should hold no "participant_info_survey" data
+    And record "3" on event "Initial Data" should hold no "prequestionnaire" data
 
   @TM15
   Scenario: 15 - Clone an event
@@ -78,7 +78,7 @@ Feature: C. Normal moves
     And I choose the target event "Week 1" in the move dialog
     And I complete the move with "Migrate Form Data"
     Then record "5" on event "Week 1" should hold the "participant_morale_questionnaire" data remembered as "morale"
-    And record "5" on event "Week 2" should hold no "participant_morale_questionnaire" data apart from zeros
+    And record "5" on event "Week 2" should hold no "participant_morale_questionnaire" data
     And the log should have 1 new "Forced transfer of additional field(s)" entry
     And the "doc_upload" file of record "5" on form "participant_morale_questionnaire" event "Week 1" should download
 
@@ -125,7 +125,7 @@ Feature: C. Normal moves
     And I choose the target event "intial data clone" in the move dialog
     And I complete the move with "Migrate Form Data"
     Then record "9" on event "intial data clone" should hold the "prescreening_survey" data remembered as "checkboxes"
-    And record "9" on event "Initial Data" should hold no "prescreening_survey" data apart from zeros
+    And record "9" on event "Initial Data" should hold no "prescreening_survey" data
     Given I open Record Home for record "10"
     When I click the form truck for "Pre-Screening Survey" on event "Initial Data"
     And I choose the target event "intial data clone" in the move dialog
