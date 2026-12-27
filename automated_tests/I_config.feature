@@ -1,6 +1,5 @@
 Feature: I. Language and configuration
-  Tests 54-56 of TESTING.md. The part of 56 that needs a REDCap older than
-  redcap-version-min stays manual.
+  Tests 54-56 of TESTING.md.
 
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"

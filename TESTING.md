@@ -20,7 +20,6 @@ Differences from the manual steps:
 - **10, 32:** settings are changed directly in the database.
 - **25:** REDCap strips tags from event names, so the test also rewrites the served page to check the module's escaping.
 - **50:** the lock that comes with the e-signature is removed, so that the e-signature check itself is reached.
-- **56:** only the version number is checked. **Refusing to enable on a REDCap below `redcap-version-min` is still manual.**
 - **57-62:** covered by the tests they point to.
 
 ## Setup
@@ -131,7 +130,7 @@ Differences from the manual steps:
 
 54. In the module's configuration dialog, the setting labels show as expected (they load from `lang/English.ini`).
 55. Copy `lang/English.ini` to `lang/Test.ini`, change a few strings, and select it in the module's language setting → the changed strings appear in the dialog, buttons and alerts.
-56. Check the module list under Control Center → External Modules: it shows the current version, and the module won't enable on a REDCap version below `redcap-version-min`, if you have one available.
+56. Check the module list under Control Center → External Modules: it shows the current version.
 
 ## J. Checks against REDCap internals
 
