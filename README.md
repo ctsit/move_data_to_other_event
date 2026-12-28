@@ -61,4 +61,4 @@ In some cases, moving truck icons will be presented on forms or events which hav
 
 ## Developers and Contributors
 
-Before a release, run the manual tests in [TESTING.md](TESTING.md) on a REDCap dev instance. It covers setting up the example project in `examples/`, the test users, and a browser-console snippet for sending hand-built requests to the server.
+Before a release, run the manual tests in [TESTING.md](TESTING.md) on a REDCap dev instance. It covers setting up the test project in `automated_tests/fixtures/`, the test users, and a browser-console snippet for sending hand-built requests to the server.

@@ -25,11 +25,14 @@ Differences from the manual steps:
 ## Setup
 
 - A REDCap dev instance at or above the module's `redcap-version-min` (see `config.json`). If you can, also run section A on REDCap 16.1.3 or later, where issue #22 appeared.
-- Import `examples/mdoe_test_project.xml`. It has one arm, 8 events, 2 file fields, a checkbox and surveys. Then add:
-  - a **signature** field on one form;
-  - a second **arm** with at least one event;
-  - one **repeating instrument** in one event, and one **repeating event**;
-  - two **Data Access Groups** (DAG A and DAG B), with a record in each.
+- Create a project from `automated_tests/fixtures/mdoe_test_project.xml`. Nothing needs to be added to it. It has:
+  - 12 records with data, including uploaded files and signatures. Record 11 is in **DAG A** and record 12 is in **DAG B**;
+  - a checkbox with three options, a signature field (`sign` on Completion Data) and surveys;
+  - a second arm (event **Other Arm**);
+  - a repeating instrument (Participant Morale Questionnaire in event **Repeat Form**) and a repeating event (**Repeat Event**);
+  - the empty events **intial data clone** and **Final Copy** to move data into.
+- For test 6, also create a project from `automated_tests/fixtures/non_longitudinal.xml`.
+- A migrate changes the record, so use a different record for each test that moves data. Create the project again if you run out.
 - Enable the module and tick **Activate for use**.
 - Users:
 
@@ -51,7 +54,7 @@ Differences from the manual steps:
 
 ## A. Issue #22 and where the module loads
 
-1. Open a **public survey** link in a project with the module enabled → the page loads, there's no exception, and the PHP error log stays clean.
+1. Open a **public survey** link in a project with the module enabled and submit it → the page loads, there's no exception, and the PHP error log stays clean.
 2. Open a **survey from the survey queue**, and the "Open survey" button from data entry → no errors.
 3. Open Record Home **without `id`** (the add/edit record page) → no trucks, no errors.
 4. Open other project pages: the data entry form, Project Setup, and the Logging page → no trucks, no errors.

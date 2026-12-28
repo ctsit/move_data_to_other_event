@@ -4,7 +4,7 @@ Feature: A. Issue #22 and where the module loads
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"
     And I create a new project named "MDOE" by clicking on "New Project" in the menu bar, selecting "Practice / Just for fun" from the dropdown, choosing file "fixtures/mdoe_test_project.xml", and clicking the "Create Project" button
-    And I click on the second link labeled "Manage"
+    And I open the module manager on this project
     And I click on the button labeled "Enable a module"
     And I click on the button labeled "Enable" in the row labeled "Move Data to Other Event"
     And I click on the button labeled "Configure" in the row labeled "Move Data to Other Event"
@@ -20,6 +20,18 @@ Feature: A. Issue #22 and where the module loads
     When I open the public survey link
     Then I should NOT see the move trucks
     And there should be no JavaScript errors
+    And the PHP error log should show no PHP errors
+
+  # The page shown after a submission is where version 1.3.0 threw (issue #22)
+  @TM1
+  Scenario: 1b - Submitting a public survey loads without errors
+    Given I login to REDCap with the user "Test_Admin"
+    And I copy the public survey link
+    And I logout
+    And I start watching the PHP error log
+    When I open the public survey link
+    And I submit the survey
+    Then I should NOT see the move trucks
     And the PHP error log should show no PHP errors
 
   @TM2
@@ -77,7 +89,7 @@ Feature: A. Issue #22 and where the module loads
   Scenario: 6 - A non-longitudinal project has no errors
     Given I click on the link labeled "My Projects"
     And I create a new project named "Classic" by clicking on "New Project" in the menu bar, selecting "Practice / Just for fun" from the dropdown, choosing file "fixtures/non_longitudinal.xml", and clicking the "Create Project" button
-    And I click on the second link labeled "Manage"
+    And I open the module manager on this project
     And I click on the button labeled "Enable a module"
     And I click on the button labeled "Enable" in the row labeled "Move Data to Other Event"
     And I click on the button labeled "Configure" in the row labeled "Move Data to Other Event"

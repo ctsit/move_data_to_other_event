@@ -5,7 +5,7 @@ Feature: B. Who sees the trucks
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"
     And I create a new project named "MDOE" by clicking on "New Project" in the menu bar, selecting "Practice / Just for fun" from the dropdown, choosing file "fixtures/mdoe_test_project.xml", and clicking the "Create Project" button
-    And I click on the second link labeled "Manage"
+    And I open the module manager on this project
     And I click on the button labeled "Enable a module"
     And I click on the button labeled "Enable" in the row labeled "Move Data to Other Event"
     And I click on the button labeled "Configure" in the row labeled "Move Data to Other Event"

@@ -492,6 +492,15 @@ Given('I open the module list in the Control Center', () => {
     cy.get('#external-modules-enabled').should('be.visible')
 })
 
+// The sidebar "Manage" link is not in the same position on every REDCap version
+Given('I open the module manager on this project', () => {
+    // Use the project of the current page: not every scenario works in the same one
+    cy.url().should('match', /[?&]pid=\d+/).then((url) => {
+        visit('ExternalModules/manager/project.php', `pid=${new URL(url).searchParams.get('pid')}`)
+    })
+    cy.get('#external-modules-enabled').should('exist')
+})
+
 Given('I open the module configuration on this project', () => {
     projectId().then((pid) => visit('ExternalModules/manager/project.php', `pid=${pid}`))
     cy.contains('#external-modules-enabled tr', 'Move Data to Other Event').contains('button', 'Configure').click()
@@ -530,6 +539,12 @@ Given('I copy the public survey link', () => {
 Given('I open the public survey link', () => {
     cy.then(() => cy.visit(publicSurveyLink))
     cy.get('#questiontable').should('be.visible')
+    pageShouldBeHealthy()
+})
+
+Given('I submit the survey', () => {
+    cy.get('button[name="submit-btn-saverecord"]').click()
+    cy.get('#surveyacknowledgment').should('be.visible')
     pageShouldBeHealthy()
 })
 
@@ -672,7 +687,7 @@ Given('the PHP error log should show no PHP errors', () => {
     readLog().then((log) => {
         const errors = log.split('\n').filter((line) =>
             !line.includes(watch.marker) &&
-            /PHP (Fatal|Parse|Warning|Notice|Recoverable)|Uncaught|Move Data to Other Event/.test(line))
+            /PHP (Fatal|Parse|Warning|Notice|Recoverable)|Uncaught|Move Data to Other Event|threw the following exception|no user associated/.test(line))
         expect(errors).to.deep.equal([])
     })
 })
