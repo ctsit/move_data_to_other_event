@@ -61,4 +61,7 @@ In some cases, moving truck icons will be presented on forms or events which hav
 
 ## Developers and Contributors
 
-Before a release, run the manual tests in [TESTING.md](TESTING.md) on a REDCap dev instance. It covers setting up the test project in `automated_tests/fixtures/`, the test users, and a browser-console snippet for sending hand-built requests to the server.
+Before a release, run either the automated tests or the manual tests. Both follow the same numbered test plan in [TESTING.md](TESTING.md):
+
+- **Automated:** the Cypress features in `automated_tests/`, run with [redcap_cypress_docker](https://github.com/vanderbilt-redcap/redcap_cypress_docker). This wipes the local test database. See [Automated tests](TESTING.md#automated-tests), which also lists where they differ from the manual steps.
+- **Manual:** on a REDCap dev instance. See [Setup](TESTING.md#setup) for the test project, the test users, and a browser-console snippet for sending hand-built requests to the server.
