@@ -2,8 +2,12 @@
 All notable changes to Move Data to Other Event will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 
 
-## [1.4.0] - 2026-12-22
+## [1.4.0] - 2026-12-29
 **Requires REDCap 14.6.4 or later** (was 14.0.2), because the module now uses EM framework 16.
+
+### Added
+- Manual test plan (TESTING.md) and Cypress tests for it (automated_tests/)
+- CITATION.cff
 
 ### Fixed
 - Stop throwing an exception on survey pages after REDCap 16.1.3 (#22)
