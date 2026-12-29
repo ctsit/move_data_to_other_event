@@ -29,21 +29,22 @@ Differences from the manual steps:
   - 12 records with data, including uploaded files and signatures. Record 11 is in **DAG A** and record 12 is in **DAG B**;
   - a checkbox with three options, a signature field (`sign` on Completion Data) and surveys;
   - a second arm (event **Other Arm**);
+  - four user roles for the users below;
   - a repeating instrument (Participant Morale Questionnaire in event **Repeat Form**) and a repeating event (**Repeat Event**);
   - the empty events **intial data clone** and **Final Copy** to move data into.
 - For test 6, also create a project from `automated_tests/fixtures/non_longitudinal.xml`.
 - A migrate changes the record, so use a different record for each test that moves data. Create the project again if you run out.
 - Enable the module and tick **Activate for use**.
-- Users:
+- Users. The imported project already has the roles, so on the User Rights page assign each user to one:
 
-  | User | Rights |
-  |---|---|
-  | **designer** | Project Design, Delete Records, View & Edit on all forms, no DAG |
-  | **editor** | No Design, Delete Records, View & Edit on all forms, no DAG |
-  | **nodelete** | No Design, no Delete Records, View & Edit on all forms |
-  | **readonly** | No Design, Delete Records, Read Only on one form (call it F) |
-  | **dagA** | No Design, Delete Records, View & Edit, assigned to DAG A |
-  | **super** | super user |
+  | User | Role | Also |
+  |---|---|---|
+  | **designer** | MDOE designer (Project Design, Delete Records) | |
+  | **editor** | MDOE editor (Delete Records) | |
+  | **nodelete** | MDOE nodelete (no Delete Records) | |
+  | **readonly** | MDOE readonly (Delete Records, Read Only on Participant Morale Questionnaire) | |
+  | **dagA** | MDOE editor | assign to DAG A |
+  | **super** | none | super user |
 
 - To send hand-built requests (section F), run this in the browser console on a Record Home page where the trucks show:
 
@@ -91,11 +92,11 @@ Differences from the manual steps:
 
 ## E. Rights enforced on the server (through the UI)
 
-26. **readonly**, with *Allow non-designers* on, migrates form F → refused: "You do not have edit rights to form F".
+26. **readonly**, with *Allow non-designers* on, migrates form F (Participant Morale Questionnaire) → refused: "You do not have edit rights to form F".
 27. **nodelete** migrates a form → refused with the Delete Records message.
 28. **nodelete** clones the same form → succeeds.
 29. **dagA** moves data in a DAG A record → succeeds.
-30. **designer** without Delete Records migrates → refused.
+30. A **designer without Delete Records** (give a user custom rights: Project Design, no Delete Records) migrates → refused.
 31. **super** with no explicit project rights → can migrate and clone.
 
 ## F. Hand-built requests (console snippet)

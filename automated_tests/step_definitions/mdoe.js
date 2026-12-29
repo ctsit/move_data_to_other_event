@@ -443,10 +443,17 @@ Given('I set the rights dialog to Read Only on the {string} form', (form) => {
     cy.get(`.ui-dialog:visible input[type="radio"][name="form-${form}"][value="read-only"]`).check()
 })
 
-Given('the user {string} should have Read Only rights on the {string} form', (user, form) => {
+Given('I assign the user {string} to the role {string}', (user, role) => {
+    cy.get('#new_username_assign').click().type(user)
+    cy.get('#assignUserBtn').click()
+    cy.get('#assignUserDropdownDiv').should('be.visible')
+    cy.get('#user_role').select(role)
+    cy.get('#notify_email_role').uncheck()
+    cy.get('#assignDagRoleBtn').click()
     projectId().then((pid) => {
-        sql(`SELECT data_entry FROM redcap_user_rights WHERE project_id = ${pid} AND username = ${quote(user.toLowerCase())}`)
-            .should('include', `[${form},129]`)
+        cy.get('#table-user_rights_roles_table').should('contain.text', user.toLowerCase())
+        sql(`SELECT r.role_name FROM redcap_user_rights u JOIN redcap_user_roles r ON r.role_id = u.role_id ` +
+            `WHERE u.project_id = ${pid} AND u.username = ${quote(user.toLowerCase())}`).should('eq', role)
     })
 })
 

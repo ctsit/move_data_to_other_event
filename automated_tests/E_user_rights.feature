@@ -1,7 +1,9 @@
 Feature: E. Rights enforced on the server
   Tests 26-31 of TESTING.md, plus the related internals checks 57 and 58.
-  Test_User1 has Read Only on one form, Test_User2 has no Delete Records right,
-  Test_User3 is in DAG A, and Test_User4 is a designer without Delete Records.
+  Test_User1 has the fixture's readonly role (Read Only on one form) and
+  Test_User2 its nodelete role (no Delete Records right). Test_User3 has custom
+  rights and is in DAG A. Test_User4 is a designer with custom rights and no
+  Delete Records right.
 
   Scenario: Setup - import the project and enable the module
     Given I login to REDCap with the user "Test_Admin"
@@ -13,17 +15,9 @@ Feature: E. Rights enforced on the server
     And I check the checkbox labeled "Activate for use"
     And I click on the button labeled "Save"
     And I click on the link labeled "User Rights"
-    And I enter "Test_User1" into the input field labeled "Add with custom rights"
-    And I click on the button labeled "Add with custom rights"
-    And I check the User Right named "Delete Records"
-    And I set the rights dialog to Read Only on the "participant_morale_questionnaire" form
-    And I click on the button labeled "Add user"
-    Then I should see "successfully added"
+    And I assign the user "Test_User1" to the role "MDOE readonly"
     And I click on the link labeled "User Rights"
-    And I enter "Test_User2" into the input field labeled "Add with custom rights"
-    And I click on the button labeled "Add with custom rights"
-    And I click on the button labeled "Add user"
-    Then I should see "successfully added"
+    And I assign the user "Test_User2" to the role "MDOE nodelete"
     And I click on the link labeled "User Rights"
     And I enter "Test_User3" into the input field labeled "Add with custom rights"
     And I click on the button labeled "Add with custom rights"
@@ -36,7 +30,6 @@ Feature: E. Rights enforced on the server
     And I check the User Right named "Project Setup & Design"
     And I click on the button labeled "Add user"
     Then I should see "successfully added"
-    And the user "Test_User1" should have Read Only rights on the "participant_morale_questionnaire" form
     And the user "Test_User3" is assigned to the data access group "DAG A"
     And the module's "allow_non_designers" project setting is on
 
