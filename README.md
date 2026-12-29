@@ -5,7 +5,7 @@
 A REDCap module that allows privileged users to easily move data, uploaded files, and signatures between events. The end user can move one subject's data at a time, moving either an entire event or a single form.
 
 ## Prerequisites
- - REDCap >= 9.3.0
+ - REDCap >= 14.6.4
 
 ## Easy installation
 - Install the _Move Data to Other Event_ module from the Consortium [REDCap Repo](https://redcap.vanderbilt.edu/consortium/modules/index.php) from the Control Center.
@@ -17,9 +17,11 @@ A REDCap module that allows privileged users to easily move data, uploaded files
 
 When enabled, this module adds a set of controls to the Record Home Page to allow entire forms or entire events of data to be moved to another event. The controls appear on the Record Home Page as truck icons next to a form and beneath each event name. Clicking on a truck will present a menu of valid target events for the form or event selected.
 
+The module only acts on the Record Home Page. It does nothing on surveys or any other page.
+
 ## Limitations
 
-This module does not currently support repeating events. If you do use this module with a project that uses repeating events, be aware that although truck icons will appear in repeat events and repeat events will appear as valid targets for data migration, you should not attempt to migrate any data to or from a repeating event, _even if it is the first or only instance of a repeating event_. **Ignoring this warning may result in a loss of data**.
+This module does not support repeating events or repeating instruments. Truck icons may still appear on them, but the module refuses any move to or from a form that repeats in the source or target event.
 
 ## Global Configuration
 
@@ -44,4 +46,22 @@ Clicking a moving truck in the event title row will allow migration of data to o
 
 ![sample_form_migration](img/sample_form_migration.png)
 
+The dialog offers two actions:
+
+- **Migrate** moves the data to the target event and removes it from the source event.
+- **Clone** copies the data to the target event and leaves the source event unchanged. Uploaded files and signatures are copied too, so each event has its own file and deleting one copy does not affect the other.
+
+Each move or clone is recorded in the project's Logging.
+
+A user can only move data in forms they have edit rights to, and, if they are in a Data Access Group, only for records in that group.
+
+Migrating also requires the Delete Records right, because it removes data from the source event. Moves are refused when the record is locked, or when a selected form is locked or e-signed in an event the move would change. Data can only be moved between events in the same arm.
+
 In some cases, moving truck icons will be presented on forms or events which have no valid targets. In this case, they will still be clickable, but the dropdown menu will be empty.
+
+## Developers and Contributors
+
+Before a release, run either the automated tests or the manual tests. Both follow the same numbered test plan in [TESTING.md](TESTING.md):
+
+- **Automated:** the Cypress features in `automated_tests/`, run with [redcap_cypress_docker](https://github.com/vanderbilt-redcap/redcap_cypress_docker). This wipes the local test database. See [Automated tests](TESTING.md#automated-tests), which also lists where they differ from the manual steps.
+- **Manual:** on a REDCap dev instance. See [Setup](TESTING.md#setup) for the test project, the test users, and a browser-console snippet for sending hand-built requests to the server.

@@ -1,10 +1,12 @@
 // Wrap in immediately invoked function expression to retain global scope purity
 (() => {
 
-let module = ExternalModules['MDOE'].ExternalModule;
+// The framework names the JavaScript Module Object; div.php passes the name
+const module = String($('#dialog-mdoe').data('jsmo'))
+    .split('.')
+    .reduce((obj, key) => obj[key], window);
 
 let dialogButton = $( '<i class="fas fa-truck" type="image" style="padding: 5px; cursor: pointer;"/>' );
-let modalIdentifier = "body>.ui-dialog.ui-corner-all.ui-widget.ui-dialog-buttons[role='dialog']";
 
 // Utility function from RedCapUtil.js that is not available
 function openLoader(target) {
@@ -32,7 +34,7 @@ function openLoader(target) {
 
 // Will need to be called if `location.reload()` is omitted
 function closeLoader(target) {
-    target.children(".redcapLoading").first().remove();
+    target.children(".redcapLoading").remove();
 }
 
 $( "#dialog-mdoe" ).dialog({
@@ -102,7 +104,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             } catch(e) {
                 // ignore empty cells
-                // console.log(e);
             }
             });
 
@@ -127,31 +128,33 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
         let dialogEvent = $( "#dialog-mdoe" ).clone();
-        $(dialogEvent).attr('title', 'Moving Entire Event Data');
+        $(dialogEvent).attr('title', module.tt('dialog_title_event'));
         $(dialogEvent).dialog({
           buttons: {
-            "Migrate Event Data": function() {
+            [module.tt('button_migrate_event')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(sourceEventId, targetEventId, formNames, true);
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, sourceEventId, targetEventId, formNames, true);
             },
-            "Clone Event Data": function() {
+            [module.tt('button_clone_event')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(sourceEventId, targetEventId, formNames, false);
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, sourceEventId, targetEventId, formNames, false);
             }
           },
         });
 
         $(dialogEvent).find('#mdoe-select').empty();
         if (validEventIds.length > 0) {
-            $(dialogEvent).prepend(`Moving data from ${eventTitles[sourceEventId]}`);
+            $(dialogEvent).prepend(document.createTextNode(`${module.tt('moving_data_from')} ${eventTitles[sourceEventId]}`));
             dialogDropdown = $(dialogEvent).find('#mdoe-select');
             for ( const eventId of validEventIds ) {
-                $(dialogDropdown).append(`<option value="${eventId}">${eventTitles[eventId]}</option>`);
+                $(dialogDropdown).append($('<option>').val(eventId).text(eventTitles[eventId]));
             }
         } else {
-            $(dialogEvent).text(`Sorry, there are no viable target events for ${eventTitles[sourceEventId]}`);
+            $(dialogEvent).text(`${module.tt('no_targets_for_event')} ${eventTitles[sourceEventId]}`);
             $(dialogEvent).parent().find(".ui-dialog-buttonpane").hide();
         }
 
@@ -161,7 +164,10 @@ document.addEventListener('DOMContentLoaded', function() {
         selectedColValues.attr('style', (i,s) => { return (s || '') + 'background-color: #ff9933 !important;' });
 
         dialogEvent
-            .on('dialogclose', function(event) { selectedColValues.css("background-color", ""); })
+            .on('dialogclose', function(event) {
+                selectedColValues.css("background-color", "");
+                $(this).dialog('destroy').remove();
+            })
             .dialog( "open" );
     });
 
@@ -194,19 +200,20 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         let dialogForm = $( "#dialog-mdoe" ).clone();
-        $(dialogForm).attr('title', 'Moving Single Form Data');
+        $(dialogForm).attr('title', module.tt('dialog_title_form'));
         dialogForm.dialog({
           buttons: {
-            "Migrate Form Data": function() {
+            [module.tt('button_migrate_form')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(params.get('event_id'), targetEventId, [params.get('page')], true);
-                // TODO: check that previous worked before deleting
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, params.get('event_id'), targetEventId, [params.get('page')], true);
             },
-            "Clone Form Data": function() {
+            [module.tt('button_clone_form')]: function() {
                 const targetEventId = $(this).find('select').find(':selected').val();
-                openLoader($(modalIdentifier));
-                ajaxMoveEvent(params.get('event_id'), targetEventId, [params.get('page')], false);
+                const widget = $(this).closest('.ui-dialog');
+                openLoader(widget);
+                ajaxMoveEvent(widget, params.get('event_id'), targetEventId, [params.get('page')], false);
             }
           },
         });
@@ -214,13 +221,13 @@ document.addEventListener('DOMContentLoaded', function() {
         // refresh selectable options
         $(dialogForm).find('#mdoe-select').empty();
         if (validEventIds.length > 0) {
-            $(dialogForm).prepend(`Moving data from ${eventTitles[params.get('event_id')]}`);
+            $(dialogForm).prepend(document.createTextNode(`${module.tt('moving_data_from')} ${eventTitles[params.get('event_id')]}`));
             dialogDropdown = $(dialogForm).find('#mdoe-select');
             for ( const eventId of validEventIds ) {
-                $(dialogDropdown).append(`<option value="${eventId}">${eventTitles[eventId]}</option>`);
+                $(dialogDropdown).append($('<option>').val(eventId).text(eventTitles[eventId]));
             }
         } else {
-            $(dialogForm).text('Sorry, there are no viable target events for this form');
+            $(dialogForm).text(module.tt('no_targets_for_form'));
             $(dialogForm).parent().find(".ui-dialog-buttonpane").hide();
         }
 
@@ -228,41 +235,40 @@ document.addEventListener('DOMContentLoaded', function() {
         thisCell.attr('style', (i,s) => { return (s || '') + 'background-color: #ff9933 !important;' });
 
         dialogForm
-            .on('dialogclose', function(event) { thisCell.css("background-color", ""); })
+            .on('dialogclose', function(event) {
+                thisCell.css("background-color", "");
+                $(this).dialog('destroy').remove();
+            })
             .dialog( "open" );
     });
 
 });
 
-function ajaxMoveEvent(sourceEventId, targetEventId, formNames = null, deleteSourceData = false) {
+function ajaxMoveEvent(dialogWidget, sourceEventId, targetEventId, formNames = null, deleteSourceData = false) {
     const searchParams = new URLSearchParams(window.location.search);
 
-    $.get({
-        url: ajaxpage,
-        data: {
-                migrating: 'event',
-                sourceEventId: sourceEventId,
-                targetEventId: targetEventId,
-                formNames: formNames,
-                recordId: searchParams.get('id'),
-                projectId: searchParams.get('pid'),
-                deleteSourceData: deleteSourceData
-              },
-        })
-    .done(function(data) {
-            if (data.errors) {
-                // TODO: parse and report errors
-                return 0;
-            }
-            location.reload();
+    // module.ajax() POSTs with REDCap's CSRF token; the project comes from the
+    // page context on the server, not from this payload
+    module.ajax('move-data', {
+        sourceEventId: sourceEventId,
+        targetEventId: targetEventId,
+        formNames: formNames,
+        recordId: searchParams.get('id'),
+        deleteSourceData: deleteSourceData
+    }).then(function(response) {
+        if (response && response.error) {
+            reportFailure(dialogWidget, response.error);
+            return;
+        }
+        location.reload();
+    }).catch(function(err) {
+        reportFailure(dialogWidget, String(err));
+    });
+}
 
-            // TODO: consider re-enabling this if targeting an event and the migration was successfull
-            //if (deleteSourceData /* && entireEvent */) {
-            //    doDeleteEventInstance(sourceEventId); // reloads page on completion
-            //} else {
-            //    location.reload();
-            //}
-        });
+function reportFailure(dialogWidget, message) {
+    closeLoader(dialogWidget);
+    alert(module.tt('failure_prefix') + ' ' + message);
 }
 
 })()

@@ -1,8 +1,13 @@
 {
     "name": "Move Data to Other Event",
+    "tt_name": "module_name",
     "description": "Allow privileged users to easily move data, uploaded files, and signatures between events.",
+    "tt_description": "module_description",
     "namespace": "MDOE\\ExternalModule",
-    "framework-version": 15,
+    "framework-version": 16,
+    "auth-ajax-actions": [
+        "move-data"
+    ],
     "authors": [
         {
             "name": "University of Florida CTS-IT",
@@ -14,6 +19,7 @@
         {
             "key": "restrict_to_designers_global",
             "name": "Restrict use to designers globally",
+            "tt_name": "setting_restrict_to_designers_global",
             "type": "checkbox"
         }
     ],
@@ -21,15 +27,17 @@
         {
             "key": "active",
             "name": "Activate for use",
+            "tt_name": "setting_active",
             "type": "checkbox"
         },
         {
             "key": "allow_non_designers",
             "name": "Allow non-designers to see and use this module",
+            "tt_name": "setting_allow_non_designers",
             "type": "checkbox"
         }
     ],
     "compatibility": {
-        "redcap-version-min": "14.0.2"
+        "redcap-version-min": "14.6.4"
     }
 }
