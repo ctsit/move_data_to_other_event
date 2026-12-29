@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+title: Move Data to Other Event
+message:
+  If you use this software, please cite it using the metadata
+  in CITATION.cff or https://doi.org/10.5281/zenodo.3668299
+type: software
+authors:
+  - family-names: Chesney
+    given-names: Kyle
+    email: kyle.chesney@ufl.edu
+    affiliation: University of Florida
+    orcid: https://orcid.org/0000-0002-0479-7251
+  - family-names: Bentz
+    given-names: Michael
+    email: mbentz@ufl.edu
+    affiliation: University of Florida
+    orcid: https://orcid.org/0000-0002-5790-4268
+  - family-names: Stoffs
+    given-names: Taryn L
+    email: tls@ufl.edu
+    affiliation: University of Florida
+    orcid: https://orcid.org/0000-0002-0830-8179
+  - family-names: Chase
+    given-names: Philip B
+    email: pbc@ufl.edu
+    affiliation: University of Florida
+    orcid: https://orcid.org/0000-0002-5318-9420
+  - family-names: Gotti
+    given-names: Marly
+    affiliation: University of Florida
+    orcid: https://orcid.org/0000-0002-0204-4010
+  - family-names: Barnes
+    given-names: Christopher P
+    email: cpb@ufl.edu
+    affiliation: University of Florida
+    orcid: https://orcid.org/0000-0001-7114-1992
+repository-code:
+  https://github.com/ctsit/move_data_to_other_event
+url:
+  https://github.com/ctsit/move_data_to_other_event
+abstract:
+  Move Data to Other Event is a REDCap Module that allows
+  privileged users to easily move data, uploaded files, and
+  signatures between events. The end user can move one
+  subject's data at a time, moving either an entire event or
+  a single form.
+keywords:
+  - redcap
+  - clinical science
+  - data management
+  - "redcap repo"
+  - "redcap external module"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.3668299
+license: Apache-2.0
+version: 1.4.0
+date-released: '2026-12-22'
